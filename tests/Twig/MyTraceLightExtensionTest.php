@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Twig;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Twig;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Options;
-use Sentry\SentryBundle\Twig\SentryExtension;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\State\Scope;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\TraceId;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\Twig\MyTraceLightExtension;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
-use function Sentry\continueTrace;
+use function MyTraceLight\continueTrace;
 
-final class SentryExtensionTest extends TestCase
+final class MyTraceLightExtensionTest extends TestCase
 {
     public static function setUpBeforeClass(): void
     {
@@ -33,8 +33,8 @@ final class SentryExtensionTest extends TestCase
 
     public function testTraceMetaFunctionWithNoActiveSpan(): void
     {
-        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ sentry_trace_meta() }}']));
-        $environment->addExtension(new SentryExtension());
+        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ mytracelight_trace_meta() }}']));
+        $environment->addExtension(new MyTraceLightExtension());
 
         $propagationContext = PropagationContext::fromDefaults();
         $propagationContext->setTraceId(new TraceId('566e3688a61d4bc888951642d6f14a19'));
@@ -42,15 +42,15 @@ final class SentryExtensionTest extends TestCase
 
         $hub = new Hub(null, new Scope($propagationContext));
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame('<meta name="sentry-trace" content="566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8" />', $environment->render('foo.twig'));
     }
 
     public function testTraceMetaFunctionWithActiveSpan(): void
     {
-        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ sentry_trace_meta() }}']));
-        $environment->addExtension(new SentryExtension());
+        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ mytracelight_trace_meta() }}']));
+        $environment->addExtension(new MyTraceLightExtension());
 
         $client = $this->createMock(ClientInterface::class);
         $client->expects($this->atLeastOnce())
@@ -63,7 +63,7 @@ final class SentryExtensionTest extends TestCase
 
         $hub = new Hub($client);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $transaction = new Transaction(new TransactionContext());
         $transaction->setTraceId(new TraceId('a3c01c41d7b94b90aee23edac90f4319'));
@@ -77,8 +77,8 @@ final class SentryExtensionTest extends TestCase
 
     public function testBaggageMetaFunctionWithNoActiveSpan(): void
     {
-        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ sentry_baggage_meta() }}']));
-        $environment->addExtension(new SentryExtension());
+        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ mytracelight_baggage_meta() }}']));
+        $environment->addExtension(new MyTraceLightExtension());
 
         $propagationContext = PropagationContext::fromDefaults();
         $propagationContext->setTraceId(new TraceId('566e3688a61d4bc888951642d6f14a19'));
@@ -94,15 +94,15 @@ final class SentryExtensionTest extends TestCase
 
         $hub = new Hub($client, new Scope($propagationContext));
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame(\sprintf('<meta name="baggage" content="%s" />', $propagationContext->toBaggage()), $environment->render('foo.twig'));
     }
 
     public function testBaggageMetaFunctionWithActiveSpan(): void
     {
-        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ sentry_baggage_meta() }}']));
-        $environment->addExtension(new SentryExtension());
+        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ mytracelight_baggage_meta() }}']));
+        $environment->addExtension(new MyTraceLightExtension());
 
         $client = $this->createMock(ClientInterface::class);
         $client->expects($this->atLeastOnce())
@@ -115,7 +115,7 @@ final class SentryExtensionTest extends TestCase
 
         $hub = new Hub($client);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $transaction = new Transaction(new TransactionContext());
         $transaction->setTraceId(new TraceId('a3c01c41d7b94b90aee23edac90f4319'));
@@ -128,9 +128,9 @@ final class SentryExtensionTest extends TestCase
     public function testMetaFunctionsPreserveRegularPropagatedSdkValues(): void
     {
         $environment = new Environment(new ArrayLoader([
-            'foo.twig' => '{{ sentry_trace_meta() }}{{ sentry_baggage_meta() }}',
+            'foo.twig' => '{{ mytracelight_trace_meta() }}{{ mytracelight_baggage_meta() }}',
         ]));
-        $environment->addExtension(new SentryExtension());
+        $environment->addExtension(new MyTraceLightExtension());
 
         $client = $this->createMock(ClientInterface::class);
         $client->expects($this->atLeastOnce())
@@ -143,7 +143,7 @@ final class SentryExtensionTest extends TestCase
 
         $hub = new Hub($client);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $context = continueTrace(
             'a3c01c41d7b94b90aee23edac90f4319-e69c2aef0ec34f2a-1',
@@ -162,8 +162,8 @@ final class SentryExtensionTest extends TestCase
 
     public function testBaggageMetaFunctionWithPropagatedBaggage(): void
     {
-        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ sentry_baggage_meta() }}']));
-        $environment->addExtension(new SentryExtension());
+        $environment = new Environment(new ArrayLoader(['foo.twig' => '{{ mytracelight_baggage_meta() }}']));
+        $environment->addExtension(new MyTraceLightExtension());
 
         $client = $this->createMock(ClientInterface::class);
         $client->expects($this->atLeastOnce())
@@ -174,7 +174,7 @@ final class SentryExtensionTest extends TestCase
 
         $hub = new Hub($client);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $context = continueTrace(
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',

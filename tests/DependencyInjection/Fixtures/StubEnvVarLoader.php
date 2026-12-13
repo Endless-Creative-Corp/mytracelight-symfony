@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection\Fixtures;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Fixtures;
 
 use Symfony\Component\DependencyInjection\EnvVarLoaderInterface;
 

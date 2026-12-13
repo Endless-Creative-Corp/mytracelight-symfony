@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver\Result;
 use Doctrine\DBAL\Driver\Statement;
 use Doctrine\DBAL\ParameterType;
-use Sentry\Tracing\SpanContext;
+use MyTraceLight\Tracing\SpanContext;
 
 /**
  * @internal

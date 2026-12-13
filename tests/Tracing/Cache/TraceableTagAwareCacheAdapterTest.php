@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\Cache;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\Cache;
 
-use Sentry\SentryBundle\Tracing\Cache\TraceableTagAwareCacheAdapter;
-use Sentry\SentryBundle\Tracing\Cache\TraceableTagAwareCacheAdapterForV3WithNamespace;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableTagAwareCacheAdapter;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableTagAwareCacheAdapterForV3WithNamespace;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;

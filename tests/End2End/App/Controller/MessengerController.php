@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App\Controller;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller;
 
 use Psr\Log\LoggerInterface;
-use Sentry\SentryBundle\Tests\End2End\App\Messenger\FooMessage;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Messenger\FooMessage;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
 

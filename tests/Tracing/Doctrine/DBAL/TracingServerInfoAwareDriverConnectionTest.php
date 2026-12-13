@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver\Connection;
 use Doctrine\DBAL\Driver\Result;
 use Doctrine\DBAL\Driver\Statement;
 use Doctrine\DBAL\ParameterType;
 use PHPUnit\Framework\MockObject\MockObject;
-use Sentry\SentryBundle\Tests\DoctrineTestCase;
-use Sentry\SentryBundle\Tests\Tracing\Doctrine\DBAL\Fixture\NativeDriverConnectionInterfaceStub;
-use Sentry\SentryBundle\Tests\Tracing\Doctrine\DBAL\Fixture\ServerInfoAwareConnectionStub;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionInterface;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingServerInfoAwareDriverConnection;
+use MyTraceLight\MyTraceLightBundle\Tests\DoctrineTestCase;
+use MyTraceLight\MyTraceLightBundle\Tests\Tracing\Doctrine\DBAL\Fixture\NativeDriverConnectionInterfaceStub;
+use MyTraceLight\MyTraceLightBundle\Tests\Tracing\Doctrine\DBAL\Fixture\ServerInfoAwareConnectionStub;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionInterface;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingServerInfoAwareDriverConnection;
 
 final class TracingServerInfoAwareDriverConnectionTest extends DoctrineTestCase
 {
@@ -196,7 +196,7 @@ final class TracingServerInfoAwareDriverConnectionTest extends DoctrineTestCase
             ->willReturn($this->createMock(ServerInfoAwareConnectionStub::class));
 
         $this->expectException(\BadMethodCallException::class);
-        $this->expectExceptionMessage('The Sentry\\SentryBundle\\Tracing\\Doctrine\\DBAL\\TracingServerInfoAwareDriverConnection::requiresQueryForServerVersion() method is not supported on Doctrine DBAL 3.0.');
+        $this->expectExceptionMessage('The MyTraceLight\\MyTraceLightBundle\\Tracing\\Doctrine\\DBAL\\TracingServerInfoAwareDriverConnection::requiresQueryForServerVersion() method is not supported on Doctrine DBAL 3.0.');
 
         $this->connection->requiresQueryForServerVersion();
     }
@@ -221,7 +221,7 @@ final class TracingServerInfoAwareDriverConnectionTest extends DoctrineTestCase
         }
 
         $this->expectException(\BadMethodCallException::class);
-        $this->expectExceptionMessage('The Sentry\\SentryBundle\\Tracing\\Doctrine\\DBAL\\TracingServerInfoAwareDriverConnection::errorCode() method is not supported on Doctrine DBAL 3.0.');
+        $this->expectExceptionMessage('The MyTraceLight\\MyTraceLightBundle\\Tracing\\Doctrine\\DBAL\\TracingServerInfoAwareDriverConnection::errorCode() method is not supported on Doctrine DBAL 3.0.');
 
         $this->connection->errorCode();
     }
@@ -246,7 +246,7 @@ final class TracingServerInfoAwareDriverConnectionTest extends DoctrineTestCase
         }
 
         $this->expectException(\BadMethodCallException::class);
-        $this->expectExceptionMessage('The Sentry\\SentryBundle\\Tracing\\Doctrine\\DBAL\\TracingServerInfoAwareDriverConnection::errorInfo() method is not supported on Doctrine DBAL 3.0.');
+        $this->expectExceptionMessage('The MyTraceLight\\MyTraceLightBundle\\Tracing\\Doctrine\\DBAL\\TracingServerInfoAwareDriverConnection::errorInfo() method is not supported on Doctrine DBAL 3.0.');
 
         $this->connection->errorInfo();
     }

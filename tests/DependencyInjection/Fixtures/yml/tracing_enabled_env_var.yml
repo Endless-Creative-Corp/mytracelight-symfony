@@ -1,6 +1,6 @@
 parameters:
-    env(SENTRY_TRACING): 'false'
+    env(MYTRACELIGHT_TRACING): 'false'
 
-sentry:
+mytracelight:
     tracing:
-        enabled: '%env(bool:SENTRY_TRACING)%'
+        enabled: '%env(bool:MYTRACELIGHT_TRACING)%'

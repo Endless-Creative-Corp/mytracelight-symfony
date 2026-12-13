@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
-use Sentry\Event;
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithTracing;
+use MyTraceLight\Event;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithTracing;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 

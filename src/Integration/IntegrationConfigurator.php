@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Integration;
+namespace MyTraceLight\MyTraceLightBundle\Integration;
 
-use Sentry\Integration\ErrorListenerIntegration;
-use Sentry\Integration\ExceptionListenerIntegration;
-use Sentry\Integration\FatalErrorListenerIntegration;
-use Sentry\Integration\IntegrationInterface;
+use MyTraceLight\Integration\ErrorListenerIntegration;
+use MyTraceLight\Integration\ExceptionListenerIntegration;
+use MyTraceLight\Integration\FatalErrorListenerIntegration;
+use MyTraceLight\Integration\IntegrationInterface;
 
 /**
  * @internal

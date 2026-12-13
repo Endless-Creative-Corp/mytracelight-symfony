@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Compiler;
 
 use Monolog\Handler\BufferHandler;
 use Monolog\Handler\NullHandler;
 use PHPUnit\Framework\TestCase;
-use Sentry\Monolog\Handler as SentryHandler;
-use Sentry\SentryBundle\DependencyInjection\Compiler\BufferFlushPass;
+use MyTraceLight\Monolog\Handler as MyTraceLightHandler;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler\BufferFlushPass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
@@ -42,79 +42,79 @@ class BufferFlushPassTest extends TestCase
     }
 
     /**
-     * Tests that the flusher will only container references to handler that wrap sentry.
+     * Tests that the flusher will only container references to handler that wrap mytracelight.
      *
      * @return void
      */
     public function testProcessWithMultipleHandlers(): void
     {
         $container = new ContainerBuilder();
-        $container->setDefinition('sentry.handler', new Definition(SentryHandler::class));
+        $container->setDefinition('mytracelight.handler', new Definition(MyTraceLightHandler::class));
         $container->setDefinition('null.handler', new Definition(NullHandler::class));
-        $container->setDefinition('sentry.test.handler', new Definition(BufferHandler::class, [new Reference('sentry.handler')]));
+        $container->setDefinition('mytracelight.test.handler', new Definition(BufferHandler::class, [new Reference('mytracelight.handler')]));
         $container->setDefinition('other.test.handler', new Definition(BufferHandler::class, [new Reference('null.handler')]));
 
         (new BufferFlushPass())->process($container);
-        $definition = $container->getDefinition('sentry.buffer_flusher');
+        $definition = $container->getDefinition('mytracelight.buffer_flusher');
         $serviceIds = $this->argumentToName($definition);
-        $this->assertEquals(['sentry.test.handler'], $serviceIds);
+        $this->assertEquals(['mytracelight.test.handler'], $serviceIds);
     }
 
     /**
-     * Tests that if no sentry handlers exist, there is also no flusher.
+     * Tests that if no mytracelight handlers exist, there is also no flusher.
      *
      * @return void
      */
-    public function testProcessWithoutSentryHandler(): void
+    public function testProcessWithoutMyTraceLightHandler(): void
     {
         $container = new ContainerBuilder();
         $container->setDefinition('null.handler', new Definition(NullHandler::class));
         $container->setDefinition('other.test.handler', new Definition(BufferHandler::class, [new Reference('null.handler')]));
 
         (new BufferFlushPass())->process($container);
-        $this->assertFalse($container->hasDefinition('sentry.buffer_flusher'));
+        $this->assertFalse($container->hasDefinition('mytracelight.buffer_flusher'));
     }
 
     /**
-     * Tests that even if there are multiple sentry handler (for some reason), it will only
+     * Tests that even if there are multiple mytracelight handler (for some reason), it will only
      * collect them and no others.
      *
      * @return void
      */
-    public function testProcessWithMultipleSentryHandlers(): void
+    public function testProcessWithMultipleMyTraceLightHandlers(): void
     {
         $container = new ContainerBuilder();
-        $container->setDefinition('sentry.handler', new Definition(SentryHandler::class));
-        $container->setDefinition('sentry.other.handler', new Definition(SentryHandler::class));
+        $container->setDefinition('mytracelight.handler', new Definition(MyTraceLightHandler::class));
+        $container->setDefinition('mytracelight.other.handler', new Definition(MyTraceLightHandler::class));
         $container->setDefinition('null.handler', new Definition(NullHandler::class));
-        $container->setDefinition('sentry.test.handler', new Definition(BufferHandler::class, [new Reference('sentry.handler')]));
-        $container->setDefinition('sentry.other.test.handler', new Definition(BufferHandler::class, [new Reference('sentry.other.handler')]));
+        $container->setDefinition('mytracelight.test.handler', new Definition(BufferHandler::class, [new Reference('mytracelight.handler')]));
+        $container->setDefinition('mytracelight.other.test.handler', new Definition(BufferHandler::class, [new Reference('mytracelight.other.handler')]));
         $container->setDefinition('other.test.handler', new Definition(BufferHandler::class, [new Reference('null.handler')]));
 
         (new BufferFlushPass())->process($container);
-        $definition = $container->getDefinition('sentry.buffer_flusher');
+        $definition = $container->getDefinition('mytracelight.buffer_flusher');
         $serviceIds = $this->argumentToName($definition);
-        $this->assertEquals(['sentry.test.handler', 'sentry.other.test.handler'], $serviceIds);
+        $this->assertEquals(['mytracelight.test.handler', 'mytracelight.other.test.handler'], $serviceIds);
     }
 
     /**
-     * Tests that handlers that are named sentry will not be flushed because the matching happens by class
+     * Tests that handlers that are named mytracelight will not be flushed because the matching happens by class
      * name and not by service id.
      *
      * @return void
      */
-    public function testProcessWithFakeSentryHandlers(): void
+    public function testProcessWithFakeMyTraceLightHandlers(): void
     {
         $container = new ContainerBuilder();
-        $container->setDefinition('sentry.handler', new Definition(SentryHandler::class));
-        $container->setDefinition('sentry.fake.handler', new Definition(NullHandler::class));
-        $container->setDefinition('sentry.test.handler', new Definition(BufferHandler::class, [new Reference('sentry.handler')]));
-        $container->setDefinition('sentry.fake.test.handler', new Definition(BufferHandler::class, [new Reference('null.handler')]));
+        $container->setDefinition('mytracelight.handler', new Definition(MyTraceLightHandler::class));
+        $container->setDefinition('mytracelight.fake.handler', new Definition(NullHandler::class));
+        $container->setDefinition('mytracelight.test.handler', new Definition(BufferHandler::class, [new Reference('mytracelight.handler')]));
+        $container->setDefinition('mytracelight.fake.test.handler', new Definition(BufferHandler::class, [new Reference('null.handler')]));
 
         (new BufferFlushPass())->process($container);
-        $definition = $container->getDefinition('sentry.buffer_flusher');
+        $definition = $container->getDefinition('mytracelight.buffer_flusher');
         $serviceIds = $this->argumentToName($definition);
-        $this->assertEquals(['sentry.test.handler'], $serviceIds);
+        $this->assertEquals(['mytracelight.test.handler'], $serviceIds);
     }
 
     /**
@@ -125,12 +125,12 @@ class BufferFlushPassTest extends TestCase
     public function testProcessWithNamedArguments(): void
     {
         $container = new ContainerBuilder();
-        $container->setDefinition('sentry.handler', new Definition(SentryHandler::class));
-        $container->setDefinition('sentry.test.handler', new Definition(BufferHandler::class, ['$handler' => new Reference('sentry.handler')]));
+        $container->setDefinition('mytracelight.handler', new Definition(MyTraceLightHandler::class));
+        $container->setDefinition('mytracelight.test.handler', new Definition(BufferHandler::class, ['$handler' => new Reference('mytracelight.handler')]));
 
         (new BufferFlushPass())->process($container);
-        $definition = $container->getDefinition('sentry.buffer_flusher');
+        $definition = $container->getDefinition('mytracelight.buffer_flusher');
         $serviceIds = $this->argumentToName($definition);
-        $this->assertEquals(['sentry.test.handler'], $serviceIds);
+        $this->assertEquals(['mytracelight.test.handler'], $serviceIds);
     }
 }

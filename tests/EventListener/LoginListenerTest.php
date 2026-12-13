@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\SentryBundle\EventListener\LoginListener;
-use Sentry\SentryBundle\Tests\EventListener\Fixtures\UserWithIdentifierStub;
-use Sentry\SentryBundle\Tests\EventListener\Fixtures\UserWithoutIdentifierStub;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\UserDataBag;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\EventListener\LoginListener;
+use MyTraceLight\MyTraceLightBundle\Tests\EventListener\Fixtures\UserWithIdentifierStub;
+use MyTraceLight\MyTraceLightBundle\Tests\EventListener\Fixtures\UserWithoutIdentifierStub;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\UserDataBag;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;

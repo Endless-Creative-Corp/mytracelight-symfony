@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\Cache;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\Cache;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Component\Cache\CacheItem;

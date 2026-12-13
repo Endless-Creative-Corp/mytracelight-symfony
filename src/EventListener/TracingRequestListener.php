@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpSpanDataCollector;
-use Sentry\Integration\RequestFetcherInterface;
-use Sentry\SentryBundle\Integration\RequestFetcher;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionSource;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpSpanDataCollector;
+use MyTraceLight\Integration\RequestFetcherInterface;
+use MyTraceLight\MyTraceLightBundle\Integration\RequestFetcher;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionSource;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\Event\TerminateEvent;
 
-use function Sentry\continueTrace;
-use function Sentry\metrics;
+use function MyTraceLight\continueTrace;
+use function MyTraceLight\metrics;
 
 /**
  * This event listener acts on the master requests and starts a transaction
- * to report performance data to Sentry. It gathers useful data like the
+ * to report performance data to MyTraceLight. It gathers useful data like the
  * HTTP status code of the response or the name of the route that handles
  * the request and add them as tags.
  */

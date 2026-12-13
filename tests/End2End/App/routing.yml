@@ -1,131 +1,131 @@
 exception:
   path:  /exception
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::exception' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::exception' }
 
 fatal:
   path:  /fatal
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::fatal' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::fatal' }
 
 invalid_csrf:
   path:  /bad-request
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::badRequest' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::badRequest' }
 
 success:
   path:  /200
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::index' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::index' }
 
 secured200:
   path:  /secured/200
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::index' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::index' }
 
 subrequest:
   path:  /subrequest
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::subrequest' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::subrequest' }
 
 subrequest_failing_subrequest:
   path:  /subrequest/failing-subrequest
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::subrequestWithFailingSubrequest' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::subrequestWithFailingSubrequest' }
 
 response_data:
   path:  /response-data
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::responseData' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::responseData' }
 
 response_data_file:
   path:  /response-data/file
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::responseDataFile' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::responseDataFile' }
 
 response_data_subrequest:
   path:  /response-data/subrequest
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::responseDataSubrequest' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::responseDataSubrequest' }
 
 notice:
   path:  /notice
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::notice' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::notice' }
 
 runtime_context:
   path: /runtime-context
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MainController::runtimeContext' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MainController::runtimeContext' }
 
 dispatch:
   path: /dispatch-message
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MessengerController::dispatchMessage' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MessengerController::dispatchMessage' }
 
 dispatch_unrecoverable:
   path: /dispatch-unrecoverable-message
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MessengerController::dispatchUnrecoverableMessage' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MessengerController::dispatchUnrecoverableMessage' }
 
 tracing_ping_database:
   path: /tracing/ping-database
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingController::pingDatabase' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingController::pingDatabase' }
 
 tracing_ping_prepared_database:
   path: /tracing/ping-prepared-database
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingController::pingPreparedDatabase' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingController::pingPreparedDatabase' }
 
 tracing_ignored_transaction:
   path: /tracing/ignored-transaction
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingController::ignoredTransaction' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingController::ignoredTransaction' }
 
 tracing_not_found:
   path: /tracing/not-found
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingController::notFound' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingController::notFound' }
 
 tracing_status_code_in_ignored_range:
   path: /tracing/status-code-in-ignored-range
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingController::statusCodeInIgnoredRange' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingController::statusCodeInIgnoredRange' }
 
 tracing_sub_request_without_route:
   path: /tracing/sub-request-without-route
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\SubRequestController::subRequestWithoutRoute' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\SubRequestController::subRequestWithoutRoute' }
 
 tracing_cache_populate_string:
   path: /tracing/cache/populate-string
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingCacheController::populateCacheWithString' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingCacheController::populateCacheWithString' }
 
 tracing_cache_populate_integer:
   path: /tracing/cache/populate-integer
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingCacheController::populateCacheWithInteger' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingCacheController::populateCacheWithInteger' }
 
 tracing_cache_delete:
   path: /tracing/cache/delete
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingCacheController::deleteCache' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingCacheController::deleteCache' }
 
 tracing_cache_crash:
   path: /tracing/cache/crash
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingCacheController::crashInCallback' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingCacheController::crashInCallback' }
 
 tracing_cache_populate_string_with_db:
   path: /tracing/cache/populate-string-with-db
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\TracingCacheController::getWithDbTrace' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingCacheController::getWithDbTrace' }
 
 psr_tracing_cache_populate_string:
   path: /tracing/cache/psr/populate-string
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\PsrTracingCacheController::testPopulateString' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\PsrTracingCacheController::testPopulateString' }
 
 psr_tracing_cache_delete:
   path: /tracing/cache/psr/delete
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\PsrTracingCacheController::testDelete' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\PsrTracingCacheController::testDelete' }
 
 namespaced_tracing_cache_populate:
   path: /tracing/cache/namespaced/populate
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\NamespacedCacheController::populateNamespacedCache' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\NamespacedCacheController::populateNamespacedCache' }
 
 just_logging:
   path: /just-logging
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\LoggingController::justLogging' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\LoggingController::justLogging' }
 
 logging_With_Error:
   path: /logging-with-error
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\LoggingController::loggingWithError' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\LoggingController::loggingWithError' }
 
 logging_before_send_logs:
   path: /before-send-log
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\LoggingController::beforeSendLog' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\LoggingController::beforeSendLog' }
 
 buffer_flush:
   path: /buffer-flush
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\BufferFlushController::testBufferFlush' }
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\BufferFlushController::testBufferFlush' }
 
 metrics:
   path: /metrics
-  defaults: { _controller: 'Sentry\SentryBundle\Tests\End2End\App\Controller\MetricsController::metrics'}
+  defaults: { _controller: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\MetricsController::metrics'}

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Compiler;
 
 use Monolog\Logger;
 use PHPUnit\Framework\TestCase;
-use Sentry\Options;
-use Sentry\SentryBundle\DependencyInjection\Compiler\MonologErrorReportingPass;
-use Sentry\SentryBundle\DependencyInjection\SentryExtension;
-use Sentry\SentryBundle\Monolog\CapturedExceptionTracker;
-use Sentry\SentryBundle\Monolog\PhpErrorHandler;
-use Sentry\SentryBundle\Monolog\UncaughtExceptionHandler;
-use Sentry\State\HubInterface;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler\MonologErrorReportingPass;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\MyTraceLightExtension;
+use MyTraceLight\MyTraceLightBundle\Monolog\CapturedExceptionTracker;
+use MyTraceLight\MyTraceLightBundle\Monolog\PhpErrorHandler;
+use MyTraceLight\MyTraceLightBundle\Monolog\UncaughtExceptionHandler;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
@@ -28,9 +28,9 @@ final class MonologErrorReportingPassTest extends TestCase
 
         (new MonologErrorReportingPass())->process($container);
 
-        $this->assertSame([SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'php'));
-        $this->assertSame([SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'request'));
-        $this->assertSame([SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'console'));
+        $this->assertSame([MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'php'));
+        $this->assertSame([MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'request'));
+        $this->assertSame([MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'console'));
         $this->assertSame([], $this->getPushedHandlers($container, 'app'));
         $this->assertSame([], $this->getPushedHandlers($container, 'doctrine'));
     }
@@ -42,7 +42,7 @@ final class MonologErrorReportingPassTest extends TestCase
 
         (new MonologErrorReportingPass())->process($container);
 
-        $this->assertSame(['monolog.handler.main', SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'request'));
+        $this->assertSame(['monolog.handler.main', MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'request'));
     }
 
     public function testUnusedServicesAreRemovedWithoutMonologBundle(): void
@@ -51,9 +51,9 @@ final class MonologErrorReportingPassTest extends TestCase
 
         (new MonologErrorReportingPass())->process($container);
 
-        $this->assertFalse($container->hasDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID));
-        $this->assertFalse($container->hasDefinition(SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID));
-        $this->assertFalse($container->hasDefinition(SentryExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID));
+        $this->assertFalse($container->hasDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID));
+        $this->assertFalse($container->hasDefinition(MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID));
+        $this->assertFalse($container->hasDefinition(MyTraceLightExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID));
     }
 
     public function testUnusedHandlerIsRemovedWithoutItsChannels(): void
@@ -62,16 +62,16 @@ final class MonologErrorReportingPassTest extends TestCase
 
         (new MonologErrorReportingPass())->process($container);
 
-        $this->assertFalse($container->hasDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID));
-        $this->assertTrue($container->hasDefinition(SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID));
-        $this->assertTrue($container->hasDefinition(SentryExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID));
+        $this->assertFalse($container->hasDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID));
+        $this->assertTrue($container->hasDefinition(MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID));
+        $this->assertTrue($container->hasDefinition(MyTraceLightExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID));
     }
 
     public function testNothingHappensWhenTheHandlersAreNotRegistered(): void
     {
         $container = $this->createContainer(['request', 'php']);
-        $container->removeDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID);
-        $container->removeDefinition(SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID);
+        $container->removeDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID);
+        $container->removeDefinition(MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID);
 
         (new MonologErrorReportingPass())->process($container);
 
@@ -92,9 +92,9 @@ final class MonologErrorReportingPassTest extends TestCase
 
         (new MonologErrorReportingPass())->process($container);
 
-        $this->assertSame([SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'errors'));
+        $this->assertSame([MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'errors'));
         // The PHP error channels are left to their own handler
-        $this->assertSame([SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'php'));
+        $this->assertSame([MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID], $this->getPushedHandlers($container, 'php'));
     }
 
     public function testScreamModeIsForcedAndSilencedErrorsStopWhenTheApplicationDoesNotScream(): void
@@ -104,7 +104,7 @@ final class MonologErrorReportingPassTest extends TestCase
         (new MonologErrorReportingPass())->process($container);
 
         $this->assertTrue($this->getScreamArgument($container));
-        $this->assertFalse($container->getDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID)->getArgument(2));
+        $this->assertFalse($container->getDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID)->getArgument(2));
     }
 
     public function testScreamModeIsLeftAloneWhenTheApplicationScreams(): void
@@ -114,7 +114,7 @@ final class MonologErrorReportingPassTest extends TestCase
         (new MonologErrorReportingPass())->process($container);
 
         $this->assertSame('%kernel.debug%', $this->getScreamArgument($container));
-        $this->assertTrue($container->getDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID)->getArgument(2));
+        $this->assertTrue($container->getDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID)->getArgument(2));
     }
 
     public function testScreamModeIsLeftAloneWhenSilencedErrorsAreNotCaptured(): void
@@ -124,7 +124,7 @@ final class MonologErrorReportingPassTest extends TestCase
         (new MonologErrorReportingPass())->process($container);
 
         $this->assertSame('%kernel.debug%', $this->getScreamArgument($container));
-        $this->assertTrue($container->getDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID)->getArgument(2));
+        $this->assertTrue($container->getDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID)->getArgument(2));
     }
 
     public function testScreamModeIsLeftAloneWithoutThePhpErrorChannel(): void
@@ -143,13 +143,13 @@ final class MonologErrorReportingPassTest extends TestCase
     {
         $container = new ContainerBuilder();
         $container->setParameter('kernel.debug', $debug);
-        $container->setDefinition('sentry.client.options', new Definition(Options::class, [['capture_silenced_errors' => $captureSilencedErrors]]));
+        $container->setDefinition('mytracelight.client.options', new Definition(Options::class, [['capture_silenced_errors' => $captureSilencedErrors]]));
 
-        // As registered by SentryExtension
-        $tracker = new Reference(SentryExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID);
-        $container->setDefinition(SentryExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID, new Definition(CapturedExceptionTracker::class));
-        $container->setDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID, new Definition(PhpErrorHandler::class, [new Reference(HubInterface::class), $tracker, true]));
-        $container->setDefinition(SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID, new Definition(UncaughtExceptionHandler::class, [new Reference(HubInterface::class), $tracker, true]));
+        // As registered by MyTraceLightExtension
+        $tracker = new Reference(MyTraceLightExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID);
+        $container->setDefinition(MyTraceLightExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID, new Definition(CapturedExceptionTracker::class));
+        $container->setDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID, new Definition(PhpErrorHandler::class, [new Reference(HubInterface::class), $tracker, true]));
+        $container->setDefinition(MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID, new Definition(UncaughtExceptionHandler::class, [new Reference(HubInterface::class), $tracker, true]));
 
         // As registered by MonologBundle
         foreach ($channels as $channel) {

@@ -1,4 +1,4 @@
-sentry:
+mytracelight:
     tracing:
         http_client:
             enabled: true

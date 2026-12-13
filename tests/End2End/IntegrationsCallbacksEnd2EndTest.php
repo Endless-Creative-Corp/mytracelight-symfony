@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Client;
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithExtraConfig;
-use Sentry\SentryBundle\Tests\End2End\Fixtures\TestIntegrationForFactory;
-use Sentry\SentryBundle\Tests\End2End\Fixtures\TestIntegrationForInvokable;
-use Sentry\State\HubInterface;
+use MyTraceLight\Client;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithExtraConfig;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures\TestIntegrationForFactory;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures\TestIntegrationForInvokable;
+use MyTraceLight\State\HubInterface;
 
 /**
  * @runTestsInSeparateProcesses

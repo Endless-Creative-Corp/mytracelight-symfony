@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Cache;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Cache;
 
 use Psr\Cache\CacheItemInterface;
 use Psr\Cache\InvalidArgumentException;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\SpanContext;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\SpanContext;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Component\Cache\CacheItem;
@@ -236,7 +236,7 @@ trait TraceableCacheAdapterTrait
      * 1. 'cache.get' span
      * 2. 'cache.put' span
      *
-     * If the callback uses code with sentry traces, those traces will be available in the trace explorer.
+     * If the callback uses code with mytracelight traces, those traces will be available in the trace explorer.
      *
      * Use this method if you want to instrument {@see CacheInterface::get()}.
      *

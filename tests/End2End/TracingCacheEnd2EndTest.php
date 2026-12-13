@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
 use Doctrine\DBAL\Connection;
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithTracing;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithTracing;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**

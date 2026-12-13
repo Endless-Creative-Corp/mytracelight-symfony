@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Serializer;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Serializer;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\SentryBundle\Serializer\ConsoleInputSerializer;
+use MyTraceLight\MyTraceLightBundle\Serializer\ConsoleInputSerializer;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputDefinition;

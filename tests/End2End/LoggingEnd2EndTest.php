@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
-use Sentry\Logs\Log;
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithLogging;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithLogging;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**

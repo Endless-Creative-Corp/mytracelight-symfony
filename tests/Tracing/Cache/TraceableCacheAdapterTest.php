@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\Cache;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\Cache;
 
-use Sentry\SentryBundle\Tracing\Cache\TraceableCacheAdapter;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableCacheAdapter;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Contracts\Cache\NamespacedPoolInterface;
 

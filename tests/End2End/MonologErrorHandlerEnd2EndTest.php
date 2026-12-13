@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
 use Monolog\Logger;
-use Sentry\Event;
-use Sentry\SentryBundle\Monolog\PhpErrorHandler;
-use Sentry\SentryBundle\Monolog\UncaughtExceptionHandler;
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithMonologAndListeners;
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithMonologErrors;
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithMonologErrorsAndExceptionLogChannel;
+use MyTraceLight\Event;
+use MyTraceLight\MyTraceLightBundle\Monolog\PhpErrorHandler;
+use MyTraceLight\MyTraceLightBundle\Monolog\UncaughtExceptionHandler;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithMonologAndListeners;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithMonologErrors;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithMonologErrorsAndExceptionLogChannel;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Console\Input\ArgvInput;
@@ -128,7 +128,7 @@ final class MonologErrorHandlerEnd2EndTest extends WebTestCase
         $client->request('GET', '/notice');
 
         $this->assertSame(200, $client->getResponse()->getStatusCode());
-        $this->assertCapturedExceptions([\Sentry\Exception\SilencedErrorException::class]);
+        $this->assertCapturedExceptions([\MyTraceLight\Exception\SilencedErrorException::class]);
     }
 
     public function testSilencedNoticeDoesNotReachTheLogsWhenSymfonyDoesNotScream(): void
@@ -139,7 +139,7 @@ final class MonologErrorHandlerEnd2EndTest extends WebTestCase
 
         $client->request('GET', '/notice');
 
-        $this->assertCapturedExceptions([\Sentry\Exception\SilencedErrorException::class]);
+        $this->assertCapturedExceptions([\MyTraceLight\Exception\SilencedErrorException::class]);
         $this->assertStringNotContainsString('This is an intentional notice', (string) file_get_contents($logFile));
     }
 

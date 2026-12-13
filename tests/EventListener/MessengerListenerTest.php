@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\SentryBundle\EventListener\MessengerListener;
-use Sentry\SentrySdk;
-use Sentry\State\HubAdapter;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\MyTraceLightBundle\EventListener\MessengerListener;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubAdapter;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Event\WorkerMessageFailedEvent;
 use Symfony\Component\Messenger\Event\WorkerMessageHandledEvent;
@@ -43,7 +43,7 @@ final class MessengerListenerTest extends TestCase
 
     protected function tearDown(): void
     {
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
     }
 
     /**
@@ -94,10 +94,10 @@ final class MessengerListenerTest extends TestCase
         $listener = new MessengerListener($this->hub);
         $listener->handleWorkerMessageFailedEvent($event);
 
-        $sentryEvent = $scope->applyToEvent(Event::createEvent());
+        $mytracelightEvent = $scope->applyToEvent(Event::createEvent());
 
-        $this->assertNotNull($sentryEvent);
-        $this->assertSame($expectedTags, $sentryEvent->getTags());
+        $this->assertNotNull($mytracelightEvent);
+        $this->assertSame($expectedTags, $mytracelightEvent->getTags());
     }
 
     /**
@@ -368,14 +368,14 @@ final class MessengerListenerTest extends TestCase
             $this->markTestSkipped('Messenger not supported in this environment.');
         }
 
-        SentrySdk::init();
-        $globalHub = SentrySdk::getCurrentHub();
+        MyTraceLightSdk::init();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
         $listener = new MessengerListener($this->hub, true, false, false);
         $envelope = Envelope::wrap((object) []);
 
         $listener->handleWorkerMessageReceivedEvent(new WorkerMessageReceivedEvent($envelope, 'receiver'));
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testRuntimeContextIsStartedAndEndedForHandledMessage(): void
@@ -384,18 +384,18 @@ final class MessengerListenerTest extends TestCase
             $this->markTestSkipped('Messenger not supported in this environment.');
         }
 
-        SentrySdk::init();
-        $globalHub = SentrySdk::getCurrentHub();
+        MyTraceLightSdk::init();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
         $listener = new MessengerListener(HubAdapter::getInstance(), true, false, true);
         $envelope = Envelope::wrap((object) []);
 
         $listener->handleWorkerMessageReceivedEvent(new WorkerMessageReceivedEvent($envelope, 'receiver'));
 
-        $this->assertNotSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertNotSame($globalHub, MyTraceLightSdk::getCurrentHub());
 
         $listener->handleWorkerMessageHandledEvent(new WorkerMessageHandledEvent($envelope, 'receiver'));
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testRuntimeContextIsEndedForFailedMessageEvenIfSoftFailIsSkipped(): void
@@ -404,19 +404,19 @@ final class MessengerListenerTest extends TestCase
             $this->markTestSkipped('Messenger not supported in this environment.');
         }
 
-        SentrySdk::init();
-        $globalHub = SentrySdk::getCurrentHub();
+        MyTraceLightSdk::init();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
         $listener = new MessengerListener(HubAdapter::getInstance(), false, false, true);
         $envelope = Envelope::wrap((object) []);
 
         $listener->handleWorkerMessageReceivedEvent(new WorkerMessageReceivedEvent($envelope, 'receiver'));
 
-        $this->assertNotSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertNotSame($globalHub, MyTraceLightSdk::getCurrentHub());
 
         $event = $this->getMessageFailedEvent($envelope, 'receiver', new \Exception('retrying'), true);
         $listener->handleWorkerMessageFailedEvent($event);
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     private function getMessageFailedEvent(Envelope $envelope, string $receiverName, \Throwable $error, bool $retry): WorkerMessageFailedEvent

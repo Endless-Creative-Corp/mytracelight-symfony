@@ -1,6 +1,6 @@
 services:
-    Sentry\SentryBundle\Tests\End2End\Fixtures\InvokableCallback: ~
+    MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures\InvokableCallback: ~
 
-sentry:
+mytracelight:
     options:
-        integrations: 'Sentry\SentryBundle\Tests\End2End\Fixtures\InvokableCallback'
+        integrations: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures\InvokableCallback'

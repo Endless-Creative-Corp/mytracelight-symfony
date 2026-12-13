@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver\Statement;
 use Doctrine\DBAL\FetchMode;
 use Doctrine\DBAL\ParameterType;
 use PHPUnit\Framework\MockObject\MockObject;
-use Sentry\ClientInterface;
-use Sentry\Options;
-use Sentry\SentryBundle\Tests\DoctrineTestCase;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingStatementForV2;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\Tests\DoctrineTestCase;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingStatementForV2;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 
 final class TracingStatementForV2Test extends DoctrineTestCase
 {

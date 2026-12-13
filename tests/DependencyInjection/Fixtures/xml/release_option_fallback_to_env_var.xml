@@ -2,14 +2,14 @@
 
 <container xmlns="http://symfony.com/schema/dic/services"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-           xmlns:sentry="https://sentry.io/schema/dic/sentry-symfony"
+           xmlns:mytracelight="https://mytracelight.my.id/schema/dic/mytracelight-symfony"
            xsi:schemaLocation="http://symfony.com/schema/dic/services https://symfony.com/schema/dic/services/services-1.0.xsd
-                               https://sentry.io/schema/dic/sentry-symfony https://sentry.io/schema/dic/sentry-symfony/sentry-1.0.xsd">
+                               https://mytracelight.my.id/schema/dic/mytracelight-symfony https://mytracelight.my.id/schema/dic/mytracelight-symfony/mytracelight-1.0.xsd">
 
     <services>
-        <service id="Sentry\SentryBundle\Tests\DependencyInjection\Fixtures\StubEnvVarLoader" class="Sentry\SentryBundle\Tests\DependencyInjection\Fixtures\StubEnvVarLoader">
+        <service id="MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Fixtures\StubEnvVarLoader" class="MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Fixtures\StubEnvVarLoader">
             <argument type="collection">
-                <argument type="string" key="SENTRY_RELEASE">1.0.x-dev</argument>
+                <argument type="string" key="MYTRACELIGHT_RELEASE">1.0.x-dev</argument>
             </argument>
 
             <tag name="container.env_var_loader" />
@@ -23,5 +23,5 @@
         </service>
     </services>
 
-    <sentry:config />
+    <mytracelight:config />
 </container>

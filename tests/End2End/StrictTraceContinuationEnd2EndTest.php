@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
-use Sentry\Event;
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithExtraConfig;
+use MyTraceLight\Event;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithExtraConfig;
 use Symfony\Bundle\FrameworkBundle\Client;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -23,7 +23,7 @@ final class StrictTraceContinuationEnd2EndTest extends WebTestCase
 {
     private const INCOMING_TRACE_ID = '566e3688a61d4bc888951642d6f14a19';
     private const INCOMING_PARENT_SPAN_ID = '566e3688a61d4bc8';
-    private const INCOMING_SENTRY_TRACE_HEADER = self::INCOMING_TRACE_ID . '-' . self::INCOMING_PARENT_SPAN_ID . '-1';
+    private const INCOMING_MYTRACELIGHT_TRACE_HEADER = self::INCOMING_TRACE_ID . '-' . self::INCOMING_PARENT_SPAN_ID . '-1';
 
     /**
      * @param array{extra_config_files?: list<string>} $options
@@ -54,7 +54,7 @@ final class StrictTraceContinuationEnd2EndTest extends WebTestCase
         ]);
 
         $server = [
-            'HTTP_SENTRY_TRACE' => self::INCOMING_SENTRY_TRACE_HEADER,
+            'HTTP_SENTRY_TRACE' => self::INCOMING_MYTRACELIGHT_TRACE_HEADER,
         ];
 
         if ('' !== $baggage) {

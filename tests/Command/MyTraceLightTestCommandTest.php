@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Command;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Command;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\EventId;
-use Sentry\Options;
-use Sentry\SentryBundle\Command\SentryTestCommand;
-use Sentry\State\HubInterface;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\EventId;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\Command\MyTraceLightTestCommand;
+use MyTraceLight\State\HubInterface;
 use Symfony\Bridge\PhpUnit\ExpectDeprecationTrait;
 use Symfony\Component\Console\Tester\CommandTester;
 
-final class SentryTestCommandTest extends TestCase
+final class MyTraceLightTestCommandTest extends TestCase
 {
     use ExpectDeprecationTrait;
 
@@ -39,7 +39,7 @@ final class SentryTestCommandTest extends TestCase
 
         $this->hub = $this->createMock(HubInterface::class);
         $this->client = $this->createMock(ClientInterface::class);
-        $this->command = new CommandTester(new SentryTestCommand($this->hub));
+        $this->command = new CommandTester(new MyTraceLightTestCommand($this->hub));
     }
 
     public function testExecute(): void
@@ -48,7 +48,7 @@ final class SentryTestCommandTest extends TestCase
 
         $this->client->expects($this->once())
             ->method('getOptions')
-            ->willReturn(new Options(['dsn' => 'https://public:secret@example.com/sentry/1']));
+            ->willReturn(new Options(['dsn' => 'https://public:secret@example.com/mytracelight/1']));
 
         $this->hub->expects($this->once())
             ->method('getClient')
@@ -56,7 +56,7 @@ final class SentryTestCommandTest extends TestCase
 
         $this->hub->expects($this->once())
             ->method('captureMessage')
-            ->with('This is a test message from the Sentry bundle')
+            ->with('This is a test message from the MyTraceLight bundle')
             ->willReturn($lastEventId);
 
         $exitCode = $this->command->execute([]);
@@ -83,14 +83,14 @@ final class SentryTestCommandTest extends TestCase
 
         $this->assertSame(1, $exitCode);
         $this->assertStringContainsString('No DSN configured in the current client, please check your configuration', $output);
-        $this->assertStringContainsString('To debug further, try bin/console debug:config sentry', $output);
+        $this->assertStringContainsString('To debug further, try bin/console debug:config mytracelight', $output);
     }
 
     public function testExecuteFailsDueToMessageNotSent(): void
     {
         $this->client->expects($this->once())
             ->method('getOptions')
-            ->willReturn(new Options(['dsn' => 'https://public:secret@example.com/sentry/1']));
+            ->willReturn(new Options(['dsn' => 'https://public:secret@example.com/mytracelight/1']));
 
         $this->hub->expects($this->once())
             ->method('getClient')
@@ -98,7 +98,7 @@ final class SentryTestCommandTest extends TestCase
 
         $this->hub->expects($this->once())
             ->method('captureMessage')
-            ->with('This is a test message from the Sentry bundle')
+            ->with('This is a test message from the MyTraceLight bundle')
             ->willReturn(null);
 
         $exitCode = $this->command->execute([]);
@@ -130,8 +130,8 @@ final class SentryTestCommandTest extends TestCase
      */
     public function testConstructorTriggersDeprecationErrorIfHubIsNotPassedToConstructor(): void
     {
-        $this->expectDeprecation('Not passing an instance of the "Sentry\State\HubInterface" interface as argument of the constructor is deprecated since version 4.12 and will not work since version 5.0.');
+        $this->expectDeprecation('Not passing an instance of the "MyTraceLight\State\HubInterface" interface as argument of the constructor is deprecated since version 4.12 and will not work since version 5.0.');
 
-        new SentryTestCommand();
+        new MyTraceLightTestCommand();
     }
 }

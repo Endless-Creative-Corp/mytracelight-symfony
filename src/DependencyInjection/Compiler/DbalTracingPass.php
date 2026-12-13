@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler;
 
 use Doctrine\DBAL\Result;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\ConnectionConfigurator;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\ConnectionConfigurator;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
@@ -26,8 +26,8 @@ final class DbalTracingPass implements CompilerPassInterface
     {
         if (
             !$container->hasParameter('doctrine.connections')
-            || !$container->getParameter('sentry.tracing.enabled')
-            || !$container->getParameter('sentry.tracing.dbal.enabled')
+            || !$container->getParameter('mytracelight.tracing.enabled')
+            || !$container->getParameter('mytracelight.tracing.dbal.enabled')
         ) {
             return;
         }
@@ -35,7 +35,7 @@ final class DbalTracingPass implements CompilerPassInterface
         $this->assertRequiredDbalVersion();
 
         /** @var string[] $connectionsToTrace */
-        $connectionsToTrace = $container->getParameter('sentry.tracing.dbal.connections');
+        $connectionsToTrace = $container->getParameter('mytracelight.tracing.dbal.connections');
 
         /** @var array<string, string> $connections */
         $connections = $container->getParameter('doctrine.connections');

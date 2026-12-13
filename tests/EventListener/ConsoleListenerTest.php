@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener;
 
-use Sentry\SentryBundle\EventListener\ConsoleListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\ConsoleListener;
 
 final class ConsoleListenerTest extends AbstractConsoleListenerTest
 {

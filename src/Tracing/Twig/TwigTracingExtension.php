@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Twig;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Twig;
 
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanContext;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanContext;
 use Twig\Extension\AbstractExtension;
 use Twig\Profiler\NodeVisitor\ProfilerNodeVisitor;
 use Twig\Profiler\Profile;

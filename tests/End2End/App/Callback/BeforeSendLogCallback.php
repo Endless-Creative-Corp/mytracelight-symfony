@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App\Callback;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Callback;
 
-use Sentry\Logs\Log;
+use MyTraceLight\Logs\Log;
 
 class BeforeSendLogCallback
 {

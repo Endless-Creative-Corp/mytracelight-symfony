@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App\Controller;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller;
 
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Cache\Adapter\AdapterInterface;

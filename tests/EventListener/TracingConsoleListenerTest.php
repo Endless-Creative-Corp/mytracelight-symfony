@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\SentryBundle\EventListener\TracingConsoleListener;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
-use Sentry\Tracing\TransactionSource;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingConsoleListener;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
+use MyTraceLight\Tracing\TransactionSource;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Event\ConsoleCommandEvent;
 use Symfony\Component\Console\Event\ConsoleTerminateEvent;

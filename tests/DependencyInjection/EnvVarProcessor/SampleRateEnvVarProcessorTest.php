@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection\EnvVarProcessor;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\EnvVarProcessor;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\SentryBundle\DependencyInjection\EnvVarProcessor\SampleRateEnvVarProcessor;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\EnvVarProcessor\SampleRateEnvVarProcessor;
 use Symfony\Component\DependencyInjection\Exception\EnvNotFoundException;
 use Symfony\Component\DependencyInjection\Exception\RuntimeException;
 
@@ -13,7 +13,7 @@ final class SampleRateEnvVarProcessorTest extends TestCase
 {
     public function testGetProvidedTypes(): void
     {
-        $this->assertSame(['sentry_sample_rate' => 'float'], SampleRateEnvVarProcessor::getProvidedTypes());
+        $this->assertSame(['mytracelight_sample_rate' => 'float'], SampleRateEnvVarProcessor::getProvidedTypes());
     }
 
     /**
@@ -25,7 +25,7 @@ final class SampleRateEnvVarProcessorTest extends TestCase
     {
         $processor = new SampleRateEnvVarProcessor();
 
-        $this->assertSame($expectedSampleRate, $processor->getEnv('sentry_sample_rate', 'SENTRY_TRACES_SAMPLE_RATE', static function () use ($value) {
+        $this->assertSame($expectedSampleRate, $processor->getEnv('mytracelight_sample_rate', 'MYTRACELIGHT_TRACES_SAMPLE_RATE', static function () use ($value) {
             return $value;
         }));
     }
@@ -47,8 +47,8 @@ final class SampleRateEnvVarProcessorTest extends TestCase
     {
         $processor = new SampleRateEnvVarProcessor();
 
-        $this->assertNull($processor->getEnv('sentry_sample_rate', 'SENTRY_TRACES_SAMPLE_RATE', static function (): void {
-            throw new EnvNotFoundException('Environment variable not found: "SENTRY_TRACES_SAMPLE_RATE".');
+        $this->assertNull($processor->getEnv('mytracelight_sample_rate', 'MYTRACELIGHT_TRACES_SAMPLE_RATE', static function (): void {
+            throw new EnvNotFoundException('Environment variable not found: "MYTRACELIGHT_TRACES_SAMPLE_RATE".');
         }));
     }
 
@@ -62,7 +62,7 @@ final class SampleRateEnvVarProcessorTest extends TestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage($expectedExceptionMessage);
 
-        $processor->getEnv('sentry_sample_rate', 'SENTRY_TRACES_SAMPLE_RATE', static function () use ($value): string {
+        $processor->getEnv('mytracelight_sample_rate', 'MYTRACELIGHT_TRACES_SAMPLE_RATE', static function () use ($value): string {
             return $value;
         });
     }
@@ -72,8 +72,8 @@ final class SampleRateEnvVarProcessorTest extends TestCase
      */
     public function getEnvThrowsOnInvalidValueDataProvider(): \Generator
     {
-        yield ['foo', 'Non-numeric env var "SENTRY_TRACES_SAMPLE_RATE" cannot be used as a sample rate.'];
-        yield ['1.5', 'The env var "SENTRY_TRACES_SAMPLE_RATE" must be a sample rate between 0 and 1, but got 1.5.'];
-        yield ['-0.1', 'The env var "SENTRY_TRACES_SAMPLE_RATE" must be a sample rate between 0 and 1, but got -0.1.'];
+        yield ['foo', 'Non-numeric env var "MYTRACELIGHT_TRACES_SAMPLE_RATE" cannot be used as a sample rate.'];
+        yield ['1.5', 'The env var "MYTRACELIGHT_TRACES_SAMPLE_RATE" must be a sample rate between 0 and 1, but got 1.5.'];
+        yield ['-0.1', 'The env var "MYTRACELIGHT_TRACES_SAMPLE_RATE" must be a sample rate between 0 and 1, but got -0.1.'];
     }
 }

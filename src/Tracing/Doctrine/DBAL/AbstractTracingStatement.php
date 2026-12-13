@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver\Statement;
-use Sentry\DataCollection\DatabaseDataCollector;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanContext;
+use MyTraceLight\DataCollection\DatabaseDataCollector;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanContext;
 
 abstract class AbstractTracingStatement
 {

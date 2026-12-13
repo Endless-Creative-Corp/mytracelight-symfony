@@ -1,4 +1,4 @@
-sentry:
+mytracelight:
   options:
     data_collection:
       database_query_data: false

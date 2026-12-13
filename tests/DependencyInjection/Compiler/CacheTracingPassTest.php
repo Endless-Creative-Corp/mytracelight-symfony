@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Compiler;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\SentryBundle\DependencyInjection\Compiler\CacheTracingPass;
-use Sentry\SentryBundle\Tracing\Cache\TraceableCacheAdapter;
-use Sentry\SentryBundle\Tracing\Cache\TraceableTagAwareCacheAdapter;
-use Sentry\State\HubInterface;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler\CacheTracingPass;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableCacheAdapter;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableTagAwareCacheAdapter;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Component\DependencyInjection\ChildDefinition;
@@ -140,15 +140,15 @@ final class CacheTracingPassTest extends TestCase
     {
         $container = new ContainerBuilder();
         $container->addCompilerPass(new CacheTracingPass());
-        $container->setParameter('sentry.tracing.cache.enabled', $isTracingActive);
+        $container->setParameter('mytracelight.tracing.cache.enabled', $isTracingActive);
 
         $container->register(HubInterface::class, HubInterface::class);
-        $container->register('sentry.tracing.traceable_cache_adapter', TraceableCacheAdapter::class)
+        $container->register('mytracelight.tracing.traceable_cache_adapter', TraceableCacheAdapter::class)
             ->setAbstract(true)
             ->setArgument(0, new Reference(HubInterface::class))
             ->setArgument(1, null);
 
-        $container->register('sentry.tracing.traceable_tag_aware_cache_adapter', TraceableTagAwareCacheAdapter::class)
+        $container->register('mytracelight.tracing.traceable_tag_aware_cache_adapter', TraceableTagAwareCacheAdapter::class)
             ->setAbstract(true)
             ->setArgument(0, new Reference(HubInterface::class))
             ->setArgument(1, null);

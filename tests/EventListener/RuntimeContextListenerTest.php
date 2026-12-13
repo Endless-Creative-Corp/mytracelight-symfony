@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\SentryBundle\EventListener\RuntimeContextListener;
-use Sentry\SentrySdk;
-use Sentry\State\HubInterface;
+use MyTraceLight\MyTraceLightBundle\EventListener\RuntimeContextListener;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -23,37 +23,37 @@ final class RuntimeContextListenerTest extends TestCase
 
     protected function setUp(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
         $this->listener = new RuntimeContextListener($this->createMock(HubInterface::class));
     }
 
     protected function tearDown(): void
     {
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
     }
 
     public function testHandleKernelRequestEventStartsContextForMainRequest(): void
     {
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
 
         $this->listener->handleKernelRequestEvent($this->createRequestEvent($this->getMainRequestType()));
 
-        $this->assertNotSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertNotSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testHandleKernelRequestEventDoesNothingForSubRequest(): void
     {
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
 
         $this->listener->handleKernelRequestEvent($this->createRequestEvent(HttpKernelInterface::SUB_REQUEST));
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testHandleKernelTerminateEventEndsActiveContext(): void
     {
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
 
         $this->listener->handleKernelRequestEvent($this->createRequestEvent($this->getMainRequestType()));
 
@@ -63,18 +63,18 @@ final class RuntimeContextListenerTest extends TestCase
             new Response()
         ));
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testResetEndsActiveContext(): void
     {
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
 
         $this->listener->handleKernelRequestEvent($this->createRequestEvent($this->getMainRequestType()));
 
         $this->listener->reset();
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     private function createRequestEvent(int $requestType): RequestEvent

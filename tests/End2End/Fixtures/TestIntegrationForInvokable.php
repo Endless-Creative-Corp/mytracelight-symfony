@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\Fixtures;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures;
 
-class TestIntegrationForInvokable implements \Sentry\Integration\IntegrationInterface
+class TestIntegrationForInvokable implements \MyTraceLight\Integration\IntegrationInterface
 {
     public function setupOnce(): void
     {

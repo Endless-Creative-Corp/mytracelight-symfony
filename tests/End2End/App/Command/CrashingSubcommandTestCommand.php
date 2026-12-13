@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App\Command;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Command;
 
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
@@ -29,7 +29,7 @@ class CrashingSubcommandTestCommand extends Command
         $this->logger->error('subcommand crash 1 error');
 
         if (null !== $this->getApplication()) {
-            $this->getApplication()->doRun(new ArrayInput(['command' => 'sentry:breadcrumb:test']), new NullOutput());
+            $this->getApplication()->doRun(new ArrayInput(['command' => 'mytracelight:breadcrumb:test']), new NullOutput());
         }
 
         $this->logger->error('subcommand error 2 error');

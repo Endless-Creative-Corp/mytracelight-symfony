@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver\Connection;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
@@ -12,7 +12,7 @@ use Doctrine\DBAL\Platforms\OraclePlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Platforms\SQLServerPlatform;
-use Sentry\State\HubInterface;
+use MyTraceLight\State\HubInterface;
 
 /**
  * @internal

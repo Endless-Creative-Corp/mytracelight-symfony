@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
-use Sentry\Event;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\Event;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
 class StubTransport implements TransportInterface
 {

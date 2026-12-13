@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithMetrics;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithMetrics;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**

@@ -1,4 +1,4 @@
-sentry:
+mytracelight:
     tracing:
         console:
             excluded_commands:

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App\Controller;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller;
 
-use Sentry\State\HubInterface;
-use Sentry\Tracing\SpanContext;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\SpanContext;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

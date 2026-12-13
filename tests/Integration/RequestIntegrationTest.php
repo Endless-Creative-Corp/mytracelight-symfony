@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Integration;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\Integration\RequestIntegration;
-use Sentry\SentryBundle\Integration\RequestFetcher;
-use Sentry\SentrySdk;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\Integration\RequestIntegration;
+use MyTraceLight\MyTraceLightBundle\Integration\RequestFetcher;
+use MyTraceLight\MyTraceLightSdk;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -152,8 +152,8 @@ final class RequestIntegrationTest extends TestCase
             },
         ]))->getClient();
 
-        SentrySdk::getCurrentHub()->bindClient($client);
-        SentrySdk::getCurrentHub()->captureMessage('foo');
+        MyTraceLightSdk::getCurrentHub()->bindClient($client);
+        MyTraceLightSdk::getCurrentHub()->captureMessage('foo');
 
         $this->assertCount(1, $events);
 

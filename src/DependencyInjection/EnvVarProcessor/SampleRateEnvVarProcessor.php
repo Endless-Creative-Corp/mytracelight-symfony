@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\DependencyInjection\EnvVarProcessor;
+namespace MyTraceLight\MyTraceLightBundle\DependencyInjection\EnvVarProcessor;
 
 use Symfony\Component\DependencyInjection\EnvVarProcessorInterface;
 use Symfony\Component\DependencyInjection\Exception\EnvNotFoundException;
 use Symfony\Component\DependencyInjection\Exception\RuntimeException;
 
 /**
- * Resolves an env var to a sample rate, so that `%env(sentry_sample_rate:FOO)%`
+ * Resolves an env var to a sample rate, so that `%env(mytracelight_sample_rate:FOO)%`
  * resolves to null when the env var is empty or not set. The `float:` env var
  * processor can't express this, but a null `traces_sample_rate` is the only
  * value that disables tracing.
@@ -52,6 +52,6 @@ final class SampleRateEnvVarProcessor implements EnvVarProcessorInterface
      */
     public static function getProvidedTypes(): array
     {
-        return ['sentry_sample_rate' => 'float'];
+        return ['mytracelight_sample_rate' => 'float'];
     }
 }

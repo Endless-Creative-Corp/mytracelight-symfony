@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Monolog;
+namespace MyTraceLight\MyTraceLightBundle\Monolog;
 
 use Monolog\Handler\AbstractHandler;
 use Monolog\LogRecord;
-use Sentry\Exception\SilencedErrorException;
-use Sentry\State\HubInterface;
+use MyTraceLight\Exception\SilencedErrorException;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\ErrorHandler\Error\FatalError;
 use Symfony\Component\ErrorHandler\Exception\SilencedErrorContext;
 
 final class PhpErrorHandler extends AbstractHandler
 {
     /**
-     * The fatal error types that cannot be silenced using the @ operator in PHP 8+, see {@see \Sentry\ErrorHandler}.
+     * The fatal error types that cannot be silenced using the @ operator in PHP 8+, see {@see \MyTraceLight\ErrorHandler}.
      */
     private const PHP8_UNSILENCEABLE_FATAL_ERRORS = \E_ERROR | \E_PARSE | \E_CORE_ERROR | \E_COMPILE_ERROR | \E_USER_ERROR | \E_RECOVERABLE_ERROR;
 
@@ -145,7 +145,7 @@ final class PhpErrorHandler extends AbstractHandler
     }
 
     /**
-     * Same detection as the SDK's own error handler, see {@see \Sentry\ErrorHandler}.
+     * Same detection as the SDK's own error handler, see {@see \MyTraceLight\ErrorHandler}.
      */
     private function isSilenced(int $severity): bool
     {

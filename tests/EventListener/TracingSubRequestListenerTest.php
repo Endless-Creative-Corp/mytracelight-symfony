@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Options;
-use Sentry\SentryBundle\EventListener\TracingSubRequestListener;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanStatus;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingSubRequestListener;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanStatus;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

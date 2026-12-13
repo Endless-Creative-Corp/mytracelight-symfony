@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\HttpClient;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\HttpClient;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\NullLogger;
-use Sentry\ClientInterface;
-use Sentry\Options;
-use Sentry\SentryBundle\Tracing\HttpClient\AbstractTraceableResponse;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableHttpClient;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\SpanStatus;
-use Sentry\Tracing\TraceId;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\AbstractTraceableResponse;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableHttpClient;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\SpanStatus;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -63,7 +63,7 @@ final class TraceableHttpClientTest extends TestCase
     public function testRequest(): void
     {
         $options = new Options([
-            'dsn' => 'http://public:secret@example.com/sentry/1',
+            'dsn' => 'http://public:secret@example.com/mytracelight/1',
         ]);
         $client = $this->createMock(ClientInterface::class);
         $client->expects($this->once())
@@ -437,7 +437,7 @@ final class TraceableHttpClientTest extends TestCase
     public function testRequestDoesNotContainTracingHeaders(): void
     {
         $options = new Options([
-            'dsn' => 'http://public:secret@example.com/sentry/1',
+            'dsn' => 'http://public:secret@example.com/mytracelight/1',
             'trace_propagation_targets' => [],
         ]);
         $client = $this->createMock(ClientInterface::class);
@@ -485,7 +485,7 @@ final class TraceableHttpClientTest extends TestCase
     public function testRequestDoesContainsTracingHeadersWithoutTransaction(): void
     {
         $options = new Options([
-            'dsn' => 'http://public:secret@example.com/sentry/1',
+            'dsn' => 'http://public:secret@example.com/mytracelight/1',
             'release' => '1.0.0',
             'environment' => 'test',
             'trace_propagation_targets' => ['www.example.com'],
@@ -503,7 +503,7 @@ final class TraceableHttpClientTest extends TestCase
 
         $hub = new Hub($client, $scope);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $mockResponse = new MockResponse();
         $decoratedHttpClient = new MockHttpClient($mockResponse);
@@ -521,7 +521,7 @@ final class TraceableHttpClientTest extends TestCase
     public function testRequestSetsUnknownErrorAsSpanStatusIfResponseStatusCodeIsUnavailable(): void
     {
         $options = new Options([
-            'dsn' => 'http://public:secret@example.com/sentry/1',
+            'dsn' => 'http://public:secret@example.com/mytracelight/1',
         ]);
         $client = $this->createMock(ClientInterface::class);
         $client->expects($this->exactly(2))
@@ -659,7 +659,7 @@ final class TraceableHttpClientTest extends TestCase
     public function testStreamThrowsExceptionIfResponsesArgumentIsInvalid(): void
     {
         $this->expectException(\TypeError::class);
-        $this->expectExceptionMessage('"Sentry\\SentryBundle\\Tracing\\HttpClient\\AbstractTraceableHttpClient::stream()" expects parameter 1 to be an iterable of TraceableResponse objects, "stdClass" given.');
+        $this->expectExceptionMessage('"MyTraceLight\\MyTraceLightBundle\\Tracing\\HttpClient\\AbstractTraceableHttpClient::stream()" expects parameter 1 to be an iterable of TraceableResponse objects, "stdClass" given.');
 
         // @phpstan-ignore argument.type (the invalid argument is what this test exercises)
         $this->httpClient->stream(new \stdClass());

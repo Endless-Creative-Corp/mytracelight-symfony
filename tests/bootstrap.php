@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Sentry\SentryBundle\EventListener\TracingRequestListener;
-use Sentry\Tracing\Span;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingRequestListener;
+use MyTraceLight\Tracing\Span;
 use Symfony\Bridge\PhpUnit\ClockMock;
 
 require_once __DIR__ . '/../vendor/autoload.php';

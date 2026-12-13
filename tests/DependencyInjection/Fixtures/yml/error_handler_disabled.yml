@@ -1,2 +1,2 @@
-sentry:
+mytracelight:
     register_error_handler: false

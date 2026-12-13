@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Options;
-use Sentry\SentryBundle\EventListener\TracingRequestListener;
-use Sentry\SentryBundle\Integration\RequestFetcher;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\SpanStatus;
-use Sentry\Tracing\TraceId;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
-use Sentry\Tracing\TransactionSource;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingRequestListener;
+use MyTraceLight\MyTraceLightBundle\Integration\RequestFetcher;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\SpanStatus;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
+use MyTraceLight\Tracing\TransactionSource;
 use Symfony\Bridge\PhpUnit\ClockMock;
 use Symfony\Bridge\PsrHttpMessage\HttpMessageFactoryInterface;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;

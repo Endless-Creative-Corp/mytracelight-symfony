@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\Metrics\TraceMetrics;
+use MyTraceLight\Metrics\TraceMetrics;
 use Symfony\Component\HttpKernel\Event\TerminateEvent;
 
 /**
- * RequestListener for sentry metrics.
+ * RequestListener for mytracelight metrics.
  */
 class MetricsRequestListener
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Integration;
+namespace MyTraceLight\MyTraceLightBundle\Integration;
 
 use GuzzleHttp\Psr7\HttpFactory;
 use Psr\Http\Message\ServerRequestInterface;
-use Sentry\Integration\RequestFetcherInterface;
+use MyTraceLight\Integration\RequestFetcherInterface;
 use Symfony\Bridge\PsrHttpMessage\Factory\PsrHttpFactory;
 use Symfony\Bridge\PsrHttpMessage\HttpMessageFactoryInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -15,7 +15,7 @@ use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * This class fetches the server request from the request stack and converts it
- * into a PSR-7 request that is suitable to be used by the {@see \Sentry\Integration\RequestIntegration}
+ * into a PSR-7 request that is suitable to be used by the {@see \MyTraceLight\Integration\RequestIntegration}
  * integration.
  */
 final class RequestFetcher implements RequestFetcherInterface, ResetInterface

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\Event;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\UserDataBag;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\Event;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\UserDataBag;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\SwitchUserToken;
@@ -45,7 +45,7 @@ final class LoginListener
 
     /**
      * This method is called for each request handled by the framework and
-     * fills the Sentry scope with information about the current user.
+     * fills the MyTraceLight scope with information about the current user.
      */
     public function handleKernelRequestEvent(RequestEvent $event): void
     {
@@ -104,7 +104,7 @@ final class LoginListener
     /**
      * This method is called after authentication was fully successful. It allows
      * to set information like the username of the currently authenticated user
-     * and of the impersonator, if any, on the Sentry's context.
+     * and of the impersonator, if any, on the MyTraceLight's context.
      */
     public function handleLoginSuccessEvent(LoginSuccessEvent $event): void
     {

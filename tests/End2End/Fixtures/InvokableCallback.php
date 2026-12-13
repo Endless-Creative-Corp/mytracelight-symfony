@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\Fixtures;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures;
 
-use Sentry\Integration\IntegrationInterface;
+use MyTraceLight\Integration\IntegrationInterface;
 
 final class InvokableCallback
 {

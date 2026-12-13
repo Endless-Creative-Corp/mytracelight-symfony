@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\UserDataBag;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\UserDataBag;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
@@ -37,7 +37,7 @@ final class RequestListener
 
     /**
      * This method is called for each request handled by the framework and
-     * fills the Sentry scope with information about the current user.
+     * fills the MyTraceLight scope with information about the current user.
      *
      * @param RequestEvent $event The event
      */
@@ -68,7 +68,7 @@ final class RequestListener
 
     /**
      * This method is called for each request handled by the framework and
-     * sets the route on the current Sentry scope.
+     * sets the route on the current MyTraceLight scope.
      *
      * @param ControllerEvent $event The event
      */

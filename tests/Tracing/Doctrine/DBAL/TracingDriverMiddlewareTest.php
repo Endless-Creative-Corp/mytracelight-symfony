@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver as DriverInterface;
-use Sentry\SentryBundle\Tests\DoctrineTestCase;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriver;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryInterface;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
-use Sentry\State\HubInterface;
+use MyTraceLight\MyTraceLightBundle\Tests\DoctrineTestCase;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriver;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryInterface;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
+use MyTraceLight\State\HubInterface;
 use Symfony\Bridge\PhpUnit\ExpectDeprecationTrait;
 
 final class TracingDriverMiddlewareTest extends DoctrineTestCase
@@ -26,7 +26,7 @@ final class TracingDriverMiddlewareTest extends DoctrineTestCase
     public function testConstructorThrowsExceptionIfArgumentIsInvalid(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('The constructor requires either an instance of the "Sentry\\State\\HubInterface" interface or an instance of the "Sentry\\SentryBundle\\Tracing\\Doctrine\DBAL\\TracingDriverConnectionFactoryInterface" interface.');
+        $this->expectExceptionMessage('The constructor requires either an instance of the "MyTraceLight\\State\\HubInterface" interface or an instance of the "MyTraceLight\\MyTraceLightBundle\\Tracing\\Doctrine\DBAL\\TracingDriverConnectionFactoryInterface" interface.');
 
         // @phpstan-ignore-next-line The test passes an invalid argument on purpose
         new TracingDriverMiddleware(null);
@@ -37,7 +37,7 @@ final class TracingDriverMiddlewareTest extends DoctrineTestCase
      */
     public function testWrapWithProvidedHubInstance(): void
     {
-        $this->expectDeprecation('Not passing an instance of the "Sentry\\SentryBundle\\Tracing\\Doctrine\DBAL\\TracingDriverConnectionFactoryInterface" interface as argument of the constructor is deprecated since version 4.2 and will not work since version 5.0.');
+        $this->expectDeprecation('Not passing an instance of the "MyTraceLight\\MyTraceLightBundle\\Tracing\\Doctrine\DBAL\\TracingDriverConnectionFactoryInterface" interface as argument of the constructor is deprecated since version 4.2 and will not work since version 5.0.');
 
         $driver = $this->createMock(DriverInterface::class);
         $hub = $this->createMock(HubInterface::class);

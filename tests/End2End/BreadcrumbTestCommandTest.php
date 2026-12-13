@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace End2End;
 
-use Sentry\SentryBundle\Tests\End2End\App\KernelForBufferTest;
-use Sentry\SentryBundle\Tests\End2End\StubTransport;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelForBufferTest;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\StubTransport;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Console\Input\ArgvInput;
@@ -13,8 +13,8 @@ use Symfony\Component\Console\Output\NullOutput;
 
 /**
  * Tests in this suite test the following configuration:
- * - Sentry breadcrumb handler is enabled
- * - Sentry Monolog handler is enabled which will send log lines with a severity of warn or above to sentry.
+ * - MyTraceLight breadcrumb handler is enabled
+ * - MyTraceLight Monolog handler is enabled which will send log lines with a severity of warn or above to mytracelight.
  *
  * @runTestsInSeparateProcesses
  */
@@ -46,7 +46,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
     {
         try {
             // We need to run this by the application directly because the CommandTester doesn't produce proper events.
-            $this->application->doRun(new ArgvInput(['bin/console', 'sentry:breadcrumb:test']), new NullOutput());
+            $this->application->doRun(new ArgvInput(['bin/console', 'mytracelight:breadcrumb:test']), new NullOutput());
             $this->fail();
         } catch (\Throwable $e) {
             $this->assertEquals('Breadcrumb error', $e->getMessage());
@@ -84,7 +84,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
     public function testSubCommandBreadcrumbs(): void
     {
         // We need to run this by the application directly because the CommandTester doesn't produce proper events.
-        $this->application->doRun(new ArgvInput(['bin/console', 'sentry:subcommand:test']), new NullOutput());
+        $this->application->doRun(new ArgvInput(['bin/console', 'mytracelight:subcommand:test']), new NullOutput());
 
         // The events collected are
         // - The first breadcrumb in the root command
@@ -121,7 +121,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
     public function testCrashingSubcommand(): void
     {
         try {
-            $this->application->doRun(new ArgvInput(['bin/console', 'sentry:subcommand:crash']), new NullOutput());
+            $this->application->doRun(new ArgvInput(['bin/console', 'mytracelight:subcommand:crash']), new NullOutput());
             $this->fail();
         } catch (\Throwable $e) {
             $this->assertEquals('Breadcrumb error', $e->getMessage());
@@ -141,7 +141,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
         $this->assertEquals('subcommand crash 1 error', $event->getMessage());
         $this->assertCount(1, $event->getBreadcrumbs());
         $this->assertEquals('subcommand crash 1 error', $event->getBreadcrumbs()[0]->getMessage());
-        $this->assertEquals('sentry:subcommand:crash', $event->getTags()['console.command']);
+        $this->assertEquals('mytracelight:subcommand:crash', $event->getTags()['console.command']);
 
         // The first breadcrumb in the subcommand
         $event = StubTransport::$events[1];
@@ -149,7 +149,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
         $this->assertCount(2, $event->getBreadcrumbs());
         $this->assertEquals('subcommand crash 1 error', $event->getBreadcrumbs()[0]->getMessage());
         $this->assertEquals('breadcrumb 1 error', $event->getBreadcrumbs()[1]->getMessage());
-        $this->assertEquals('sentry:breadcrumb:test', $event->getTags()['console.command']);
+        $this->assertEquals('mytracelight:breadcrumb:test', $event->getTags()['console.command']);
 
         // The exception handled in onCommandError in the subcommand
         $event = StubTransport::$events[2];
@@ -157,7 +157,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
         $this->assertCount(2, $event->getBreadcrumbs());
         $this->assertEquals('subcommand crash 1 error', $event->getBreadcrumbs()[0]->getMessage());
         $this->assertEquals('breadcrumb 1 error', $event->getBreadcrumbs()[1]->getMessage());
-        $this->assertEquals('sentry:breadcrumb:test', $event->getTags()['console.command']);
+        $this->assertEquals('mytracelight:breadcrumb:test', $event->getTags()['console.command']);
 
         // The internal symfony ErrorListener producing a log line in the subcommand
         $event = StubTransport::$events[3];
@@ -166,7 +166,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
         $this->assertEquals('subcommand crash 1 error', $event->getBreadcrumbs()[0]->getMessage());
         $this->assertEquals('breadcrumb 1 error', $event->getBreadcrumbs()[1]->getMessage());
         $this->assertEquals('Error thrown while running command "{command}". Message: "{message}"', $event->getBreadcrumbs()[2]->getMessage());
-        $this->assertEquals('sentry:breadcrumb:test', $event->getTags()['console.command']);
+        $this->assertEquals('mytracelight:breadcrumb:test', $event->getTags()['console.command']);
 
         // The exception handled in onCommandError in the root command
         $event = StubTransport::$events[4];
@@ -174,7 +174,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
         $this->assertCount(1, $event->getBreadcrumbs());
         $this->assertEquals('subcommand crash 1 error', $event->getBreadcrumbs()[0]->getMessage());
         $this->assertEquals('Breadcrumb error', $event->getExceptions()[0]->getValue());
-        $this->assertEquals('sentry:subcommand:crash', $event->getTags()['console.command']);
+        $this->assertEquals('mytracelight:subcommand:crash', $event->getTags()['console.command']);
 
         // The internal symfony ErrorListener producing a log line in the root command
         $event = StubTransport::$events[5];
@@ -183,7 +183,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
         $this->assertEquals('subcommand crash 1 error', $event->getBreadcrumbs()[0]->getMessage());
         $this->assertEquals('Error thrown while running command "{command}". Message: "{message}"', $event->getBreadcrumbs()[1]->getMessage());
         $this->assertEquals('Breadcrumb error', $event->getExceptions()[0]->getValue());
-        $this->assertEquals('sentry:subcommand:crash', $event->getTags()['console.command']);
+        $this->assertEquals('mytracelight:subcommand:crash', $event->getTags()['console.command']);
     }
 
     /**
@@ -198,7 +198,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
     {
         try {
             // Run first command which crashes but is handled
-            $this->application->doRun(new ArgvInput(['bin/console', 'sentry:subcommand:crash']), new NullOutput());
+            $this->application->doRun(new ArgvInput(['bin/console', 'mytracelight:subcommand:crash']), new NullOutput());
             $this->fail();
         } catch (\Throwable $e) {
             $this->assertEquals('Breadcrumb error', $e->getMessage());
@@ -208,7 +208,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
         $this->assertCount(6, StubTransport::$events);
 
         // Run the second command which crashes unhandled.
-        $this->application->doRun(new ArgvInput(['bin/console', 'sentry:dummy:test']), new NullOutput());
+        $this->application->doRun(new ArgvInput(['bin/console', 'mytracelight:dummy:test']), new NullOutput());
 
         // Assert 7 events because one new have been added
         $this->assertCount(7, StubTransport::$events);
@@ -217,7 +217,7 @@ class BreadcrumbTestCommandTest extends WebTestCase
         $events = StubTransport::$events[6];
         $this->assertCount(1, $events->getBreadcrumbs());
         $this->assertEquals('dummy 1 error', $events->getBreadcrumbs()[0]->getMessage());
-        $this->assertEquals('sentry:dummy:test', $events->getTags()['console.command']);
+        $this->assertEquals('mytracelight:dummy:test', $events->getTags()['console.command']);
     }
 
     /**
@@ -229,12 +229,12 @@ class BreadcrumbTestCommandTest extends WebTestCase
      */
     public function testBreadcrumbsAreAvailableAfterCommandTermination(): void
     {
-        $this->application->doRun(new ArgvInput(['bin/console', 'sentry:dummy:test']), new NullOutput());
+        $this->application->doRun(new ArgvInput(['bin/console', 'mytracelight:dummy:test']), new NullOutput());
 
         $this->assertCount(1, StubTransport::$events);
         $event = StubTransport::$events[0];
         $this->assertCount(1, $event->getBreadcrumbs());
         $this->assertEquals('dummy 1 error', $event->getMessage());
-        $this->assertEquals('sentry:dummy:test', $event->getTags()['console.command']);
+        $this->assertEquals('mytracelight:dummy:test', $event->getTags()['console.command']);
     }
 }

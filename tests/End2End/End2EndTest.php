@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
-use Sentry\SentryBundle\Tests\End2End\App\Kernel;
-use Sentry\State\HubInterface;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Kernel;
+use MyTraceLight\State\HubInterface;
 use Symfony\Bundle\FrameworkBundle\Client;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -27,7 +27,7 @@ if (!class_exists(KernelBrowser::class) && class_exists(Client::class)) {
  */
 class End2EndTest extends WebTestCase
 {
-    public const SENT_EVENTS_LOG = '/tmp/sentry_e2e_test_sent_events.log';
+    public const SENT_EVENTS_LOG = '/tmp/mytracelight_e2e_test_sent_events.log';
 
     protected static function getKernelClass(): string
     {
@@ -201,11 +201,11 @@ class End2EndTest extends WebTestCase
 
         /** @var HubInterface $hub */
         $hub = $client->getContainer()->get('test.hub');
-        $sentryClient = $hub->getClient();
+        $mytracelightClient = $hub->getClient();
 
-        $this->assertNotNull($sentryClient);
+        $this->assertNotNull($mytracelightClient);
 
-        $this->assertTrue($sentryClient->getOptions()->shouldCaptureSilencedErrors());
+        $this->assertTrue($mytracelightClient->getOptions()->shouldCaptureSilencedErrors());
 
         $client->request('GET', '/notice');
 

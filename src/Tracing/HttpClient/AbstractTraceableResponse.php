@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\HttpClient;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\HttpClient;
 
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\HttpSpanDataCollector;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanStatus;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\HttpSpanDataCollector;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanStatus;
 use Symfony\Contracts\HttpClient\ChunkInterface;
 use Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver as DriverInterface;
 use Doctrine\DBAL\Driver\Connection as DriverConnectionInterface;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use PHPUnit\Framework\MockObject\MockObject;
-use Sentry\SentryBundle\Tests\DoctrineTestCase;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryInterface;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionInterface;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverForV3;
+use MyTraceLight\MyTraceLightBundle\Tests\DoctrineTestCase;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryInterface;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionInterface;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverForV3;
 
 final class TracingDriverForV3Test extends DoctrineTestCase
 {

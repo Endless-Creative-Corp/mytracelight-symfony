@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler;
 
-use Sentry\SentryBundle\EventListener\LoginListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\LoginListener;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\Security\Core\Event\AuthenticationSuccessEvent;

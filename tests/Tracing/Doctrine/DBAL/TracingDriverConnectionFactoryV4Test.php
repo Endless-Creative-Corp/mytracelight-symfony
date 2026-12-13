@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver\Connection;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
@@ -13,10 +13,10 @@ use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Platforms\SQLServerPlatform;
 use PHPUnit\Framework\MockObject\MockObject;
-use Sentry\SentryBundle\Tests\DoctrineTestCase;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactory;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionForV4;
-use Sentry\State\HubInterface;
+use MyTraceLight\MyTraceLightBundle\Tests\DoctrineTestCase;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactory;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionForV4;
+use MyTraceLight\State\HubInterface;
 
 final class TracingDriverConnectionFactoryV4Test extends DoctrineTestCase
 {

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\EventHint;
-use Sentry\SentryBundle\EventListener\ErrorListener;
-use Sentry\State\HubInterface;
+use MyTraceLight\EventHint;
+use MyTraceLight\MyTraceLightBundle\EventListener\ErrorListener;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;

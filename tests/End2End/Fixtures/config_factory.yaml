@@ -1,7 +1,7 @@
 services:
-    Sentry\SentryBundle\Tests\End2End\Fixtures\FactoryCallback:
-        factory: ['Sentry\SentryBundle\Tests\End2End\Fixtures\FactoryCallback', 'factory']
+    MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures\FactoryCallback:
+        factory: ['MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures\FactoryCallback', 'factory']
 
-sentry:
+mytracelight:
     options:
-        integrations: 'Sentry\SentryBundle\Tests\End2End\Fixtures\FactoryCallback'
+        integrations: 'MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures\FactoryCallback'

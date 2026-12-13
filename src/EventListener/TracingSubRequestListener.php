@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanContext;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanContext;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\FinishRequestEvent;
 use Symfony\Component\HttpKernel\Event\RequestEvent;

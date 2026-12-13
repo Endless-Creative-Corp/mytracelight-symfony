@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Doctrine\DBAL\Compatibility;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\Compatibility;
 
 use Doctrine\DBAL\Driver as DriverInterface;
 use Doctrine\DBAL\Driver\Middleware as DoctrineMiddlewareInterface;

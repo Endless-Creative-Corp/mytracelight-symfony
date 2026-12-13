@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Compiler;
 
 use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
-use Sentry\SentryBundle\DependencyInjection\Compiler\DbalTracingPass;
-use Sentry\SentryBundle\Tests\DoctrineTestCase;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\ConnectionConfigurator;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler\DbalTracingPass;
+use MyTraceLight\MyTraceLightBundle\Tests\DoctrineTestCase;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\ConnectionConfigurator;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Reference;
@@ -23,7 +23,7 @@ final class DbalTracingPassTest extends DoctrineTestCase
         }
 
         $container = $this->createContainerBuilder();
-        $container->setParameter('sentry.tracing.dbal.connections', ['foo', 'bar']);
+        $container->setParameter('mytracelight.tracing.dbal.connections', ['foo', 'bar']);
         $container->compile();
 
         $tracingMiddlewareDefinition = $container->getDefinition(TracingDriverMiddleware::class);
@@ -41,7 +41,7 @@ final class DbalTracingPassTest extends DoctrineTestCase
         }
 
         $container = $this->createContainerBuilder();
-        $container->setParameter('sentry.tracing.dbal.connections', ['foo', 'bar']);
+        $container->setParameter('mytracelight.tracing.dbal.connections', ['foo', 'bar']);
         $container->compile();
 
         $tracingMiddlewareDefinition = $container->getDefinition(TracingDriverMiddleware::class);
@@ -63,7 +63,7 @@ final class DbalTracingPassTest extends DoctrineTestCase
         $connection3 = (new Definition(Connection::class))->setPublic(true);
 
         $container = $this->createContainerBuilder();
-        $container->setParameter('sentry.tracing.dbal.connections', ['foo', 'baz']);
+        $container->setParameter('mytracelight.tracing.dbal.connections', ['foo', 'baz']);
         $container->setDefinition('doctrine.dbal.foo_connection', $connection1);
         $container->setDefinition('doctrine.dbal.bar_connection', $connection2);
         $container->setDefinition('doctrine.dbal.baz_connection', $connection3);
@@ -81,7 +81,7 @@ final class DbalTracingPassTest extends DoctrineTestCase
         }
 
         $container = $this->createContainerBuilder();
-        $container->setParameter('sentry.tracing.dbal.connections', ['foo', 'baz']);
+        $container->setParameter('mytracelight.tracing.dbal.connections', ['foo', 'baz']);
 
         $this->expectException(\LogicException::class);
         $this->expectExceptionMessage('Tracing support cannot be enabled as the Doctrine DBAL 2.13+ package is not installed. Try running "composer require doctrine/dbal:^2.13".');
@@ -114,7 +114,7 @@ final class DbalTracingPassTest extends DoctrineTestCase
     public function processDoesNothingIfConditionsForEnablingTracingAreMissingDataProvider(): \Generator
     {
         $container = $this->createContainerBuilder();
-        $container->setParameter('sentry.tracing.enabled', false);
+        $container->setParameter('mytracelight.tracing.enabled', false);
 
         yield [$container];
 
@@ -124,7 +124,7 @@ final class DbalTracingPassTest extends DoctrineTestCase
         yield [$container];
 
         $container = $this->createContainerBuilder();
-        $container->setParameter('sentry.tracing.dbal.enabled', false);
+        $container->setParameter('mytracelight.tracing.dbal.enabled', false);
 
         yield [$container];
     }
@@ -136,7 +136,7 @@ final class DbalTracingPassTest extends DoctrineTestCase
         }
 
         $container = $this->createContainerBuilder();
-        $container->setParameter('sentry.tracing.dbal.connections', ['missing']);
+        $container->setParameter('mytracelight.tracing.dbal.connections', ['missing']);
 
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('The Doctrine connection "missing" does not exists and cannot be instrumented.');
@@ -157,9 +157,9 @@ final class DbalTracingPassTest extends DoctrineTestCase
             ->register(ConnectionConfigurator::class, ConnectionConfigurator::class)
             ->setPublic(true);
 
-        $container->setParameter('sentry.tracing.enabled', true);
-        $container->setParameter('sentry.tracing.dbal.enabled', true);
-        $container->setParameter('sentry.tracing.dbal.connections', []);
+        $container->setParameter('mytracelight.tracing.enabled', true);
+        $container->setParameter('mytracelight.tracing.dbal.enabled', true);
+        $container->setParameter('mytracelight.tracing.dbal.connections', []);
         $container->setParameter('doctrine.connections', [
             'doctrine.dbal.foo_connection',
             'doctrine.dbal.bar_connection',

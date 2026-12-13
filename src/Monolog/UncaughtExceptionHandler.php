@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Monolog;
+namespace MyTraceLight\MyTraceLightBundle\Monolog;
 
 use Monolog\Handler\AbstractHandler;
 use Monolog\Logger;
 use Monolog\LogRecord;
-use Sentry\Monolog\ExceptionToSentryIssueHandler;
-use Sentry\State\HubInterface;
+use MyTraceLight\Monolog\ExceptionToMyTraceLightIssueHandler;
+use MyTraceLight\State\HubInterface;
 
 final class UncaughtExceptionHandler extends AbstractHandler
 {
@@ -33,7 +33,7 @@ final class UncaughtExceptionHandler extends AbstractHandler
     private $minLevel;
 
     /**
-     * @var ExceptionToSentryIssueHandler
+     * @var ExceptionToMyTraceLightIssueHandler
      */
     private $exceptionHandler;
 
@@ -47,7 +47,7 @@ final class UncaughtExceptionHandler extends AbstractHandler
         $this->hub = $hub;
         $this->tracker = $tracker;
         $this->captureSoftFails = $captureSoftFails;
-        $this->exceptionHandler = new ExceptionToSentryIssueHandler($hub, 'error');
+        $this->exceptionHandler = new ExceptionToMyTraceLightIssueHandler($hub, 'error');
     }
 
     /**

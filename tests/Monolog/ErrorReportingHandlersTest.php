@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Monolog;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Monolog;
 
 use Monolog\Handler\TestHandler;
 use Monolog\Logger;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Exception\SilencedErrorException;
-use Sentry\Options;
-use Sentry\SentryBundle\Monolog\CapturedExceptionTracker;
-use Sentry\SentryBundle\Monolog\PhpErrorHandler;
-use Sentry\SentryBundle\Monolog\UncaughtExceptionHandler;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Exception\SilencedErrorException;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\Monolog\CapturedExceptionTracker;
+use MyTraceLight\MyTraceLightBundle\Monolog\PhpErrorHandler;
+use MyTraceLight\MyTraceLightBundle\Monolog\UncaughtExceptionHandler;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 use Symfony\Component\ErrorHandler\Exception\SilencedErrorContext;
 
 /**

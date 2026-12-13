@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\State\HubInterface;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\FinishRequestEvent;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
 /**
- * This listener ensures that a new {@see \Sentry\State\Scope} is created for
+ * This listener ensures that a new {@see \MyTraceLight\State\Scope} is created for
  * each subrequest.
  */
 final class SubRequestListener
@@ -40,7 +40,7 @@ final class SubRequestListener
 
     /**
      * This method is called for each subrequest handled by the framework and
-     * pushes a new {@see \Sentry\State\Scope} onto the stack.
+     * pushes a new {@see \MyTraceLight\State\Scope} onto the stack.
      *
      * @param RequestEvent $event The event
      */
@@ -56,7 +56,7 @@ final class SubRequestListener
 
     /**
      * This method is called for each subrequest handled by the framework and
-     * pops a {@see \Sentry\State\Scope} from the stack.
+     * pops a {@see \MyTraceLight\State\Scope} from the stack.
      *
      * @param FinishRequestEvent $event The event
      */

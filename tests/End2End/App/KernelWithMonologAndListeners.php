@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App;
 
 use Symfony\Component\Config\Loader\LoaderInterface;
 
@@ -16,7 +16,7 @@ class KernelWithMonologAndListeners extends Kernel
         parent::registerContainerConfiguration($loader);
 
         $loader->load(static function ($container): void {
-            $container->loadFromExtension('sentry', ['register_monolog_handler' => true]);
+            $container->loadFromExtension('mytracelight', ['register_monolog_handler' => true]);
         });
     }
 }

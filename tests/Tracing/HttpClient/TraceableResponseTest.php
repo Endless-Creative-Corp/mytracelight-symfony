@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\HttpClient;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\HttpClient;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\Options;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableResponse;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanContext;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableResponse;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 use Symfony\Component\HttpClient\Exception\ClientException;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -519,7 +519,7 @@ final class TraceableResponseTest extends TestCase
     public function testStreamThrowsExceptionIfResponsesArgumentIsInvalid(): void
     {
         $this->expectException(\TypeError::class);
-        $this->expectExceptionMessage('"Sentry\\SentryBundle\\Tracing\\HttpClient\\TraceableHttpClient::stream()" expects parameter 1 to be an iterable of TraceableResponse objects, "stdClass" given.');
+        $this->expectExceptionMessage('"MyTraceLight\\MyTraceLightBundle\\Tracing\\HttpClient\\TraceableHttpClient::stream()" expects parameter 1 to be an iterable of TraceableResponse objects, "stdClass" given.');
 
         // @phpstan-ignore-next-line The test passes an invalid argument on purpose
         iterator_to_array(TraceableResponse::stream($this->client, [new \stdClass()], null));

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\KeyValueCollectionBehavior;
-use Sentry\DataCollection\KeyValueDataFilter;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\ExceptionMechanism;
-use Sentry\Logs\Logs;
-use Sentry\Metrics\TraceMetrics;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\KeyValueCollectionBehavior;
+use MyTraceLight\DataCollection\KeyValueDataFilter;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\ExceptionMechanism;
+use MyTraceLight\Logs\Logs;
+use MyTraceLight\Metrics\TraceMetrics;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Event\ConsoleCommandEvent;
 use Symfony\Component\Console\Event\ConsoleErrorEvent;
@@ -23,7 +23,7 @@ use Symfony\Component\Console\Input\ArgvInput;
 
 /**
  * This listener handles all errors thrown while running a console command and
- * logs them to Sentry.
+ * logs them to MyTraceLight.
  *
  * @final since version 4.1
  */

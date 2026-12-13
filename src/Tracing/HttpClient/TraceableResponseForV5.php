@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\HttpClient;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\HttpClient;
 
 use Symfony\Component\HttpClient\Response\StreamableInterface;
 

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection;
 
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use PHPUnit\Framework\TestCase;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\Options;
-use Sentry\SentryBundle\DependencyInjection\Configuration;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\Configuration;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 use Symfony\Component\Cache\CacheItem;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
@@ -33,7 +33,7 @@ final class ConfigurationTest extends TestCase
                 'metric_flush_threshold' => null,
                 'enable_metrics' => true,
                 'environment' => '%kernel.environment%',
-                'release' => '%env(default::SENTRY_RELEASE)%',
+                'release' => '%env(default::MYTRACELIGHT_RELEASE)%',
                 'ignore_exceptions' => [],
                 'ignore_transactions' => [],
                 'trace_ignore_status_codes' => [],
@@ -128,22 +128,22 @@ final class ConfigurationTest extends TestCase
     {
         yield [
             -1,
-            'The value -1 is too small for path "sentry.options.sample_rate". Should be greater than or equal to 0',
+            'The value -1 is too small for path "mytracelight.options.sample_rate". Should be greater than or equal to 0',
         ];
 
         yield [
             2,
-            'The value 2 is too big for path "sentry.options.sample_rate". Should be less than or equal to 1',
+            'The value 2 is too big for path "mytracelight.options.sample_rate". Should be less than or equal to 1',
         ];
 
         yield [
             -0.1,
-            'The value -0.1 is too small for path "sentry.options.sample_rate". Should be greater than or equal to 0',
+            'The value -0.1 is too small for path "mytracelight.options.sample_rate". Should be greater than or equal to 0',
         ];
 
         yield [
             1.01,
-            'The value 1.01 is too big for path "sentry.options.sample_rate". Should be less than or equal to 1',
+            'The value 1.01 is too big for path "mytracelight.options.sample_rate". Should be less than or equal to 1',
         ];
     }
 
@@ -194,22 +194,22 @@ final class ConfigurationTest extends TestCase
     {
         yield [
             -1,
-            'The value -1 is too small for path "sentry.options.traces_sample_rate". Should be greater than or equal to 0',
+            'The value -1 is too small for path "mytracelight.options.traces_sample_rate". Should be greater than or equal to 0',
         ];
 
         yield [
             2,
-            'The value 2 is too big for path "sentry.options.traces_sample_rate". Should be less than or equal to 1',
+            'The value 2 is too big for path "mytracelight.options.traces_sample_rate". Should be less than or equal to 1',
         ];
 
         yield [
             -0.1,
-            'The value -0.1 is too small for path "sentry.options.traces_sample_rate". Should be greater than or equal to 0',
+            'The value -0.1 is too small for path "mytracelight.options.traces_sample_rate". Should be greater than or equal to 0',
         ];
 
         yield [
             1.01,
-            'The value 1.01 is too big for path "sentry.options.traces_sample_rate". Should be less than or equal to 1',
+            'The value 1.01 is too big for path "mytracelight.options.traces_sample_rate". Should be less than or equal to 1',
         ];
     }
 
@@ -260,22 +260,22 @@ final class ConfigurationTest extends TestCase
     {
         yield [
             -1,
-            'The value -1 is too small for path "sentry.options.profiles_sample_rate". Should be greater than or equal to 0',
+            'The value -1 is too small for path "mytracelight.options.profiles_sample_rate". Should be greater than or equal to 0',
         ];
 
         yield [
             2,
-            'The value 2 is too big for path "sentry.options.profiles_sample_rate". Should be less than or equal to 1',
+            'The value 2 is too big for path "mytracelight.options.profiles_sample_rate". Should be less than or equal to 1',
         ];
 
         yield [
             -0.1,
-            'The value -0.1 is too small for path "sentry.options.profiles_sample_rate". Should be greater than or equal to 0',
+            'The value -0.1 is too small for path "mytracelight.options.profiles_sample_rate". Should be greater than or equal to 0',
         ];
 
         yield [
             1.01,
-            'The value 1.01 is too big for path "sentry.options.profiles_sample_rate". Should be less than or equal to 1',
+            'The value 1.01 is too big for path "mytracelight.options.profiles_sample_rate". Should be less than or equal to 1',
         ];
     }
 
@@ -305,8 +305,8 @@ final class ConfigurationTest extends TestCase
      */
     public static function invalidProfilingOptionsDataProvider(): \Generator
     {
-        yield ['profile_lifecycle', 'request', 'The value "request" is not allowed for path "sentry.options.profile_lifecycle". Permissible values: "manual", "trace"'];
-        yield ['profile_session_sample_rate', 2, 'The value 2 is too big for path "sentry.options.profile_session_sample_rate". Should be less than or equal to 1'];
+        yield ['profile_lifecycle', 'request', 'The value "request" is not allowed for path "mytracelight.options.profile_lifecycle". Permissible values: "manual", "trace"'];
+        yield ['profile_session_sample_rate', 2, 'The value 2 is too big for path "mytracelight.options.profile_session_sample_rate". Should be less than or equal to 1'];
     }
 
     public function testLogFlushThresholdOption(): void
@@ -357,7 +357,7 @@ final class ConfigurationTest extends TestCase
     public function testTraceIgnoreStatusCodesOptionWithInvalidValues($value): void
     {
         $this->expectException(InvalidConfigurationException::class);
-        $this->expectExceptionMessage('Invalid configuration for path "sentry.options.trace_ignore_status_codes": each entry must be a status code (e.g. 404) or an inclusive range (e.g. [500, 599]).');
+        $this->expectExceptionMessage('Invalid configuration for path "mytracelight.options.trace_ignore_status_codes": each entry must be a status code (e.g. 404) or an inclusive range (e.g. [500, 599]).');
 
         $this->processConfiguration(['options' => ['trace_ignore_status_codes' => $value]]);
     }
@@ -442,7 +442,7 @@ final class ConfigurationTest extends TestCase
     public function testDataCollectionOptionDoesNotAcceptFalse(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid configuration for path "sentry.options.data_collection": the value false is not supported, use null to keep the legacy options.');
+        $this->expectExceptionMessage('Invalid configuration for path "mytracelight.options.data_collection": the value false is not supported, use null to keep the legacy options.');
 
         $this->processConfiguration(['options' => ['data_collection' => false]]);
     }
@@ -516,27 +516,27 @@ final class ConfigurationTest extends TestCase
     {
         yield [
             ['cookies' => ['mode' => 'invalid']],
-            'The value "invalid" is not allowed for path "sentry.options.data_collection.cookies.mode".',
+            'The value "invalid" is not allowed for path "mytracelight.options.data_collection.cookies.mode".',
         ];
 
         yield [
             ['url_query_params' => ['terms' => [1]]],
-            'Invalid configuration for path "sentry.options.data_collection.url_query_params.terms.0": Expected a string, but got 1.',
+            'Invalid configuration for path "mytracelight.options.data_collection.url_query_params.terms.0": Expected a string, but got 1.',
         ];
 
         yield [
             ['http_headers' => ['mode' => 'off', 'request' => ['mode' => 'denyList']]],
-            'Unrecognized option "mode" under "sentry.options.data_collection.http_headers".',
+            'Unrecognized option "mode" under "mytracelight.options.data_collection.http_headers".',
         ];
 
         yield [
             ['http_bodies' => ['invalid']],
-            'The value "invalid" is not allowed for path "sentry.options.data_collection.http_bodies.0".',
+            'The value "invalid" is not allowed for path "mytracelight.options.data_collection.http_bodies.0".',
         ];
 
         yield [
             ['frame_context_lines' => -1],
-            'The value -1 is too small for path "sentry.options.data_collection.frame_context_lines". Should be greater than or equal to 0',
+            'The value -1 is too small for path "mytracelight.options.data_collection.frame_context_lines". Should be greater than or equal to 0',
         ];
     }
 
@@ -549,7 +549,7 @@ final class ConfigurationTest extends TestCase
     {
         $processor = new Processor();
 
-        return $processor->processConfiguration(new Configuration(), ['sentry' => $values]);
+        return $processor->processConfiguration(new Configuration(), ['mytracelight' => $values]);
     }
 
     /**

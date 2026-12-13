@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App;
 
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -26,7 +26,7 @@ class Kernel extends SymfonyKernel
         $bundles = [
             new \Symfony\Bundle\FrameworkBundle\FrameworkBundle(),
             new \Symfony\Bundle\MonologBundle\MonologBundle(),
-            new \Sentry\SentryBundle\SentryBundle(),
+            new \MyTraceLight\MyTraceLightBundle\MyTraceLightBundle(),
         ];
 
         if (class_exists(DoctrineBundle::class)) {
@@ -78,7 +78,7 @@ class Kernel extends SymfonyKernel
     public function getCacheDir(): string
     {
         if (null === self::$cacheDir) {
-            self::$cacheDir = sys_get_temp_dir() . \DIRECTORY_SEPARATOR . uniqid('sentry-symfony-');
+            self::$cacheDir = sys_get_temp_dir() . \DIRECTORY_SEPARATOR . uniqid('mytracelight-symfony-');
         }
 
         return self::$cacheDir;

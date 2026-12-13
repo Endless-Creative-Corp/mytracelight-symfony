@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Integration;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Integration\EnvironmentIntegration;
-use Sentry\Integration\ErrorListenerIntegration;
-use Sentry\Integration\ExceptionListenerIntegration;
-use Sentry\Integration\FatalErrorListenerIntegration;
-use Sentry\Integration\FrameContextifierIntegration;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\Integration\ModulesIntegration;
-use Sentry\Integration\RequestIntegration;
-use Sentry\Integration\TransactionIntegration;
-use Sentry\SentryBundle\Integration\IntegrationConfigurator;
+use MyTraceLight\Integration\EnvironmentIntegration;
+use MyTraceLight\Integration\ErrorListenerIntegration;
+use MyTraceLight\Integration\ExceptionListenerIntegration;
+use MyTraceLight\Integration\FatalErrorListenerIntegration;
+use MyTraceLight\Integration\FrameContextifierIntegration;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\Integration\ModulesIntegration;
+use MyTraceLight\Integration\RequestIntegration;
+use MyTraceLight\Integration\TransactionIntegration;
+use MyTraceLight\MyTraceLightBundle\Integration\IntegrationConfigurator;
 
 final class IntegrationConfiguratorTest extends TestCase
 {

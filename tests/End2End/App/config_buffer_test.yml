@@ -1,56 +1,56 @@
 services:
-  Sentry\Monolog\BreadcrumbHandler:
+  MyTraceLight\Monolog\BreadcrumbHandler:
     arguments:
-      - '@Sentry\State\HubInterface'
+      - '@MyTraceLight\State\HubInterface'
       - !php/const Monolog\Logger::WARNING
 
-  app.sentry.handler:
-    class: Sentry\Monolog\Handler
+  app.mytracelight.handler:
+    class: MyTraceLight\Monolog\Handler
     arguments:
-      - '@Sentry\State\HubInterface'
+      - '@MyTraceLight\State\HubInterface'
       - !php/const Monolog\Logger::WARNING
 
-  Sentry\SentryBundle\Tests\End2End\App\Controller\BufferFlushController:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\BufferFlushController:
     autowire: true
     tags:
       - controller.service_arguments
 
-  Sentry\SentryBundle\Tests\End2End\App\Command\MainCommand:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Command\MainCommand:
     tags: [ { name: 'console.command', command: 'main-command' } ]
 
-  Sentry\SentryBundle\Tests\End2End\App\Command\BreadcrumbTestCommand:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Command\BreadcrumbTestCommand:
     autowire: true
-    tags: [ { name: 'console.command', command: 'sentry:breadcrumb:test' } ]
+    tags: [ { name: 'console.command', command: 'mytracelight:breadcrumb:test' } ]
 
-  Sentry\SentryBundle\Tests\End2End\App\Command\DummyTestCommand:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Command\DummyTestCommand:
     autowire: true
-    tags: [ { name: 'console.command', command: 'sentry:dummy:test' } ]
+    tags: [ { name: 'console.command', command: 'mytracelight:dummy:test' } ]
 
-  Sentry\SentryBundle\Tests\End2End\App\Command\SubcommandTestCommand:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Command\SubcommandTestCommand:
     autowire: true
-    tags: [ { name: 'console.command', command: 'sentry:subcommand:test' } ]
+    tags: [ { name: 'console.command', command: 'mytracelight:subcommand:test' } ]
 
-  Sentry\SentryBundle\Tests\End2End\App\Command\CrashingSubcommandTestCommand:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Command\CrashingSubcommandTestCommand:
     autowire: true
-    tags: [ { name: 'console.command', command: 'sentry:subcommand:crash' } ]
+    tags: [ { name: 'console.command', command: 'mytracelight:subcommand:crash' } ]
 
 
 monolog:
   handlers:
-    sentry:
+    mytracelight:
       type: service
-      id: app.sentry.handler
+      id: app.mytracelight.handler
       level: warning
     main:
       type: stream
       path: "%kernel.logs_dir%/%kernel.environment%.log"
       level: debug
-    sentry_breadcrumbs:
+    mytracelight_breadcrumbs:
       type: service
-      name: sentry_breadcrumbs
-      id: Sentry\Monolog\BreadcrumbHandler
-    sentry_buffer:
+      name: mytracelight_breadcrumbs
+      id: MyTraceLight\Monolog\BreadcrumbHandler
+    mytracelight_buffer:
       type: buffer
-      handler: sentry
+      handler: mytracelight
       level: notice
       buffer_size: 50

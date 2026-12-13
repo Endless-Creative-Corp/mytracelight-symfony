@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler;
 
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableHttpClient;
-use Sentry\State\HubInterface;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableHttpClient;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
@@ -29,7 +29,7 @@ final class HttpClientTracingPass implements CompilerPassInterface
      */
     public function process(ContainerBuilder $container): void
     {
-        if (!$container->getParameter('sentry.tracing.enabled') || !$container->getParameter('sentry.tracing.http_client.enabled')) {
+        if (!$container->getParameter('mytracelight.tracing.enabled') || !$container->getParameter('mytracelight.tracing.http_client.enabled')) {
             return;
         }
 

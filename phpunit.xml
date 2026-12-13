@@ -11,7 +11,7 @@
     </php>
 
     <testsuites>
-        <testsuite name="SentryBundle test suite">
+        <testsuite name="MyTraceLightBundle test suite">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

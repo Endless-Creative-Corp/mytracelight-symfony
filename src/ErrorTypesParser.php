@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle;
+namespace MyTraceLight\MyTraceLightBundle;
 
 /**
  * This class provides a useful method to parse a string compatible with the

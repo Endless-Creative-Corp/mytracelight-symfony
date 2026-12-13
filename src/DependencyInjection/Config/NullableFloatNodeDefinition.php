@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\DependencyInjection\Config;
+namespace MyTraceLight\MyTraceLightBundle\DependencyInjection\Config;
 
 use Symfony\Component\Config\Definition\Builder\FloatNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\NodeParentInterface;

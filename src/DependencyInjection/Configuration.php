@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\DependencyInjection;
+namespace MyTraceLight\MyTraceLightBundle\DependencyInjection;
 
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\KeyValueCollectionBehavior;
-use Sentry\SentryBundle\DependencyInjection\Config\NullableFloatNodeDefinition;
-use Sentry\SentryBundle\ErrorTypesParser;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\KeyValueCollectionBehavior;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\Config\NullableFloatNodeDefinition;
+use MyTraceLight\MyTraceLightBundle\ErrorTypesParser;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 use Symfony\Component\Cache\CacheItem;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
@@ -28,7 +28,7 @@ final class Configuration implements ConfigurationInterface
      */
     public function getConfigTreeBuilder(): TreeBuilder
     {
-        $treeBuilder = new TreeBuilder('sentry');
+        $treeBuilder = new TreeBuilder('mytracelight');
 
         /** @phpstan-var ArrayNodeDefinition<NodeParentInterface|null> $rootNode */
         $rootNode = $treeBuilder->getRootNode();
@@ -46,12 +46,12 @@ final class Configuration implements ConfigurationInterface
         $rootNode
             ->children()
                 ->scalarNode('dsn')
-                    ->info('If this value is not provided, the SDK will try to read it from the SENTRY_DSN environment variable. If that variable also does not exist, the SDK will not send any events.')
+                    ->info('If this value is not provided, the SDK will try to read it from the MYTRACELIGHT_DSN environment variable. If that variable also does not exist, the SDK will not send any events.')
                 ->end()
                 ->booleanNode('register_error_listener')->defaultTrue()->end()
                 ->booleanNode('register_error_handler')->defaultTrue()->end()
                 ->booleanNode('register_monolog_handler')
-                    ->info('EXPERIMENT: automatically push a Sentry handler onto every Monolog channel (requires MonologBundle).')
+                    ->info('EXPERIMENT: automatically push a MyTraceLight handler onto every Monolog channel (requires MonologBundle).')
                     ->defaultFalse()
                 ->end()
                 ->scalarNode('logger')
@@ -123,7 +123,7 @@ final class Configuration implements ConfigurationInterface
                         ->scalarNode('spotlight_url')->end()
                         ->scalarNode('release')
                             ->cannotBeEmpty()
-                            ->defaultValue('%env(default::SENTRY_RELEASE)%')
+                            ->defaultValue('%env(default::MYTRACELIGHT_RELEASE)%')
                         ->end()
                         ->integerNode('org_id')->end()
                         ->scalarNode('server_name')->end()
@@ -169,7 +169,7 @@ final class Configuration implements ConfigurationInterface
 
                                     return false;
                                 })
-                                ->thenInvalid('Invalid configuration for path "sentry.options.trace_ignore_status_codes": each entry must be a status code (e.g. 404) or an inclusive range (e.g. [500, 599]).')
+                                ->thenInvalid('Invalid configuration for path "mytracelight.options.trace_ignore_status_codes": each entry must be a status code (e.g. 404) or an inclusive range (e.g. [500, 599]).')
                             ->end()
                         ->end()
                         ->scalarNode('before_send')->end()
@@ -264,7 +264,7 @@ final class Configuration implements ConfigurationInterface
                 ->ifTrue(static function ($value): bool {
                     return false === $value;
                 })
-                ->thenInvalid('Invalid configuration for path "sentry.options.data_collection": the value %s is not supported, use null to keep the legacy options.')
+                ->thenInvalid('Invalid configuration for path "mytracelight.options.data_collection": the value %s is not supported, use null to keep the legacy options.')
             ->end()
             ->fixXmlConfig('http_body', 'http_bodies')
             ->children()

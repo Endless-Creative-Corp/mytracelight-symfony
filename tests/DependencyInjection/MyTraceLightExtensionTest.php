@@ -2,43 +2,43 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection;
 
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Jean85\PrettyVersions;
 use Monolog\Handler\AbstractHandler;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
-use Sentry\ClientInterface;
-use Sentry\DataCollection\DataCollectionOptions;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\KeyValueCollectionBehavior;
-use Sentry\Integration\RequestFetcherInterface;
-use Sentry\Logger\DebugStdOutLogger;
-use Sentry\Options;
-use Sentry\SentryBundle\DependencyInjection\EnvVarProcessor\SampleRateEnvVarProcessor;
-use Sentry\SentryBundle\DependencyInjection\SentryExtension;
-use Sentry\SentryBundle\EventListener\ConsoleListener;
-use Sentry\SentryBundle\EventListener\ErrorListener;
-use Sentry\SentryBundle\EventListener\LoginListener;
-use Sentry\SentryBundle\EventListener\MessengerListener;
-use Sentry\SentryBundle\EventListener\RequestListener;
-use Sentry\SentryBundle\EventListener\RuntimeContextListener;
-use Sentry\SentryBundle\EventListener\SubRequestListener;
-use Sentry\SentryBundle\EventListener\TracingConsoleListener;
-use Sentry\SentryBundle\EventListener\TracingRequestListener;
-use Sentry\SentryBundle\EventListener\TracingSubRequestListener;
-use Sentry\SentryBundle\Integration\IntegrationConfigurator;
-use Sentry\SentryBundle\Monolog\CapturedExceptionTracker;
-use Sentry\SentryBundle\Monolog\PhpErrorHandler;
-use Sentry\SentryBundle\Monolog\UncaughtExceptionHandler;
-use Sentry\SentryBundle\SentryBundle;
-use Sentry\SentryBundle\Serializer\ConsoleInputSerializer;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\ConnectionConfigurator;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
-use Sentry\SentryBundle\Tracing\Twig\TwigTracingExtension;
-use Sentry\Serializer\RepresentationSerializer;
-use Sentry\State\HubInterface;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\DataCollection\DataCollectionOptions;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\KeyValueCollectionBehavior;
+use MyTraceLight\Integration\RequestFetcherInterface;
+use MyTraceLight\Logger\DebugStdOutLogger;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\EnvVarProcessor\SampleRateEnvVarProcessor;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\MyTraceLightExtension;
+use MyTraceLight\MyTraceLightBundle\EventListener\ConsoleListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\ErrorListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\LoginListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\MessengerListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\RequestListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\RuntimeContextListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\SubRequestListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingConsoleListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingRequestListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingSubRequestListener;
+use MyTraceLight\MyTraceLightBundle\Integration\IntegrationConfigurator;
+use MyTraceLight\MyTraceLightBundle\Monolog\CapturedExceptionTracker;
+use MyTraceLight\MyTraceLightBundle\Monolog\PhpErrorHandler;
+use MyTraceLight\MyTraceLightBundle\Monolog\UncaughtExceptionHandler;
+use MyTraceLight\MyTraceLightBundle\MyTraceLightBundle;
+use MyTraceLight\MyTraceLightBundle\Serializer\ConsoleInputSerializer;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\ConnectionConfigurator;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
+use MyTraceLight\MyTraceLightBundle\Tracing\Twig\TwigTracingExtension;
+use MyTraceLight\Serializer\RepresentationSerializer;
+use MyTraceLight\State\HubInterface;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 use Symfony\Component\Console\ConsoleEvents;
 use Symfony\Component\Console\Input\InputInterface;
@@ -57,7 +57,7 @@ use Symfony\Component\Messenger\Event\WorkerMessageHandledEvent;
 use Symfony\Component\Messenger\Event\WorkerMessageReceivedEvent;
 use Symfony\Component\Messenger\MessageBusInterface;
 
-abstract class SentryExtensionTest extends TestCase
+abstract class MyTraceLightExtensionTest extends TestCase
 {
     abstract protected function loadFixture(ContainerBuilder $container, string $fixtureFile): void;
 
@@ -97,8 +97,8 @@ abstract class SentryExtensionTest extends TestCase
     {
         $container = $this->createContainerFromFixture('full');
 
-        $this->assertFalse($container->hasDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID));
-        $this->assertFalse($container->hasDefinition(SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID));
+        $this->assertFalse($container->hasDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID));
+        $this->assertFalse($container->hasDefinition(MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID));
     }
 
     public function testMonologHandlersAreRegisteredWhenEnabled(): void
@@ -108,16 +108,16 @@ abstract class SentryExtensionTest extends TestCase
         }
 
         $container = $this->createContainerFromFixture('monolog_handler_enabled');
-        $tracker = new Reference(SentryExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID);
+        $tracker = new Reference(MyTraceLightExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID);
 
-        $this->assertSame(CapturedExceptionTracker::class, $container->getDefinition(SentryExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID)->getClass());
+        $this->assertSame(CapturedExceptionTracker::class, $container->getDefinition(MyTraceLightExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID)->getClass());
 
-        $definition = $container->getDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID);
+        $definition = $container->getDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID);
         $this->assertSame(PhpErrorHandler::class, $definition->getClass());
         // Silenced errors bubble unless MonologErrorReportingPass enables the scream mode itself
         $this->assertEquals([new Reference(HubInterface::class), $tracker, true], $definition->getArguments());
 
-        $definition = $container->getDefinition(SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID);
+        $definition = $container->getDefinition(MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID);
         $this->assertSame(UncaughtExceptionHandler::class, $definition->getClass());
         $this->assertEquals([new Reference(HubInterface::class), $tracker, false], $definition->getArguments());
     }
@@ -368,18 +368,18 @@ abstract class SentryExtensionTest extends TestCase
     public function testClientIsCreatedFromOptions(): void
     {
         $container = $this->createContainerFromFixture('full');
-        $optionsDefinition = $container->getDefinition('sentry.client.options');
+        $optionsDefinition = $container->getDefinition('mytracelight.client.options');
         $expectedOptions = [
-            'dsn' => 'https://examplePublicKey@o0.ingest.sentry.io/0',
+            'dsn' => 'https://examplePublicKey@o0.ingest.mytracelight.my.id/0',
             'integrations' => new Reference(IntegrationConfigurator::class),
             'default_integrations' => false,
             'prefixes' => [$container->getParameter('kernel.project_dir')],
             'sample_rate' => 1,
             'enable_tracing' => true,
             'traces_sample_rate' => 1,
-            'traces_sampler' => new Reference('App\\Sentry\\Tracing\\TracesSampler'),
+            'traces_sampler' => new Reference('App\\MyTraceLight\\Tracing\\TracesSampler'),
             'profiles_sample_rate' => 1,
-            'profiles_sampler' => new Reference('App\\Sentry\\Profiling\\ProfilesSampler'),
+            'profiles_sampler' => new Reference('App\\MyTraceLight\\Profiling\\ProfilesSampler'),
             'profile_session_sample_rate' => 1,
             'profile_lifecycle' => 'trace',
             'enable_logs' => true,
@@ -406,11 +406,11 @@ abstract class SentryExtensionTest extends TestCase
                 404,
                 403,
             ],
-            'before_send' => new Reference('App\\Sentry\\BeforeSendCallback'),
-            'before_send_transaction' => new Reference('App\\Sentry\\BeforeSendTransactionCallback'),
-            'before_send_check_in' => new Reference('App\\Sentry\\BeforeSendCheckInCallback'),
-            'before_send_metrics' => new Reference('App\\Sentry\\BeforeSendMetricsCallback'),
-            'before_send_log' => new Reference('App\\Sentry\\BeforeSendLogsCallback'),
+            'before_send' => new Reference('App\\MyTraceLight\\BeforeSendCallback'),
+            'before_send_transaction' => new Reference('App\\MyTraceLight\\BeforeSendTransactionCallback'),
+            'before_send_check_in' => new Reference('App\\MyTraceLight\\BeforeSendCheckInCallback'),
+            'before_send_metrics' => new Reference('App\\MyTraceLight\\BeforeSendMetricsCallback'),
+            'before_send_log' => new Reference('App\\MyTraceLight\\BeforeSendLogsCallback'),
             'trace_propagation_targets' => ['website.invalid'],
             'strict_trace_continuation' => true,
             'tags' => [
@@ -420,7 +420,7 @@ abstract class SentryExtensionTest extends TestCase
             'max_breadcrumbs' => 1,
             'max_breadth' => 500,
             'send_client_reports' => true,
-            'before_breadcrumb' => new Reference('App\\Sentry\\BeforeBreadcrumbCallback'),
+            'before_breadcrumb' => new Reference('App\\MyTraceLight\\BeforeBreadcrumbCallback'),
             'in_app_exclude' => [$container->getParameter('kernel.cache_dir')],
             'in_app_include' => [$container->getParameter('kernel.project_dir')],
             'send_default_pii' => true,
@@ -457,8 +457,8 @@ abstract class SentryExtensionTest extends TestCase
                 'frame_context_lines' => 3,
             ],
             'max_value_length' => 255,
-            'transport' => new Reference('App\\Sentry\\Transport'),
-            'http_client' => new Reference('App\\Sentry\\HttpClient'),
+            'transport' => new Reference('App\\MyTraceLight\\Transport'),
+            'http_client' => new Reference('App\\MyTraceLight\\HttpClient'),
             'http_proxy' => 'proxy.example.com:8080',
             'http_proxy_authentication' => 'user:password',
             'http_timeout' => 10,
@@ -469,7 +469,7 @@ abstract class SentryExtensionTest extends TestCase
             'capture_silenced_errors' => true,
             'max_request_body_size' => 'none',
             'class_serializers' => [
-                'App\\FooClass' => new Reference('App\\Sentry\\Serializer\\FooClassSerializer'),
+                'App\\FooClass' => new Reference('App\\MyTraceLight\\Serializer\\FooClassSerializer'),
             ],
         ];
 
@@ -478,8 +478,8 @@ abstract class SentryExtensionTest extends TestCase
 
         $integrationConfiguratorDefinition = $container->getDefinition(IntegrationConfigurator::class);
         $expectedIntegrations = [
-            new Reference('App\\Sentry\\Integration\\FooIntegration'),
-            new Reference('Sentry\\Integration\\OTLPIntegration'),
+            new Reference('App\\MyTraceLight\\Integration\\FooIntegration'),
+            new Reference('MyTraceLight\\Integration\\OTLPIntegration'),
         ];
 
         $this->assertSame(IntegrationConfigurator::class, $integrationConfiguratorDefinition->getClass());
@@ -495,14 +495,14 @@ abstract class SentryExtensionTest extends TestCase
         $methodCalls = $factory[0]->getMethodCalls();
 
         $this->assertCount(4, $methodCalls);
-        $this->assertDefinitionMethodCallAt($methodCalls[0], 'setSdkIdentifier', [SentryBundle::SDK_IDENTIFIER]);
-        $this->assertDefinitionMethodCallAt($methodCalls[1], 'setSdkVersion', [SentryBundle::SDK_VERSION]);
+        $this->assertDefinitionMethodCallAt($methodCalls[0], 'setSdkIdentifier', [MyTraceLightBundle::SDK_IDENTIFIER]);
+        $this->assertDefinitionMethodCallAt($methodCalls[1], 'setSdkVersion', [MyTraceLightBundle::SDK_VERSION]);
         $this->assertDefinitionMethodCallAt($methodCalls[3], 'setLogger', [new Reference('app.logger')]);
 
         $this->assertSame('setRepresentationSerializer', $methodCalls[2][0]);
         $this->assertInstanceOf(Definition::class, $methodCalls[2][1][0]);
         $this->assertSame(RepresentationSerializer::class, $methodCalls[2][1][0]->getClass());
-        $this->assertEquals($methodCalls[2][1][0]->getArgument(0), new Reference('sentry.client.options'));
+        $this->assertEquals($methodCalls[2][1][0]->getArgument(0), new Reference('mytracelight.client.options'));
     }
 
     public function testDataCollectionOptionIsAcceptedByTheSdk(): void
@@ -529,7 +529,7 @@ abstract class SentryExtensionTest extends TestCase
     {
         $container = $this->createContainerFromFixture('data_collection_shorthand');
         /** @var array{data_collection: array<string, mixed>} $options */
-        $options = $container->getDefinition('sentry.client.options')->getArgument(0);
+        $options = $container->getDefinition('mytracelight.client.options')->getArgument(0);
 
         $this->assertEquals([
             'http_headers' => [
@@ -567,7 +567,7 @@ abstract class SentryExtensionTest extends TestCase
     {
         $container = $this->createContainerFromFixture($fixtureFile);
         /** @var array<string, mixed> $options */
-        $options = $container->getDefinition('sentry.client.options')->getArgument(0);
+        $options = $container->getDefinition('mytracelight.client.options')->getArgument(0);
 
         $this->assertArrayNotHasKey('data_collection', $options);
     }
@@ -575,7 +575,7 @@ abstract class SentryExtensionTest extends TestCase
     public function testErrorTypesOptionIsParsedFromStringToIntegerValue(): void
     {
         $container = $this->createContainerFromFixture('error_types');
-        $options = $container->getDefinition('sentry.client.options')->getArgument(0);
+        $options = $container->getDefinition('mytracelight.client.options')->getArgument(0);
 
         $this->assertIsArray($options);
         // 2048 is \E_STRICT which has been deprecated in PHP 8.4 so we should not reference it directly to prevent deprecation notices
@@ -585,7 +585,7 @@ abstract class SentryExtensionTest extends TestCase
     public function testPrefixesDefaultToProjectDirAndIncludePathWhenNotConfigured(): void
     {
         $container = $this->createContainerFromFixture('error_types');
-        $options = $container->getDefinition('sentry.client.options')->getArgument(0);
+        $options = $container->getDefinition('mytracelight.client.options')->getArgument(0);
 
         $this->assertIsArray($options);
         $this->assertInstanceOf(Definition::class, $options['prefixes']);
@@ -608,7 +608,7 @@ abstract class SentryExtensionTest extends TestCase
 
         $this->assertTrue($container->hasDefinition(ConsoleInputSerializer::class));
 
-        $options = $container->getDefinition('sentry.client.options')->getArgument(0);
+        $options = $container->getDefinition('mytracelight.client.options')->getArgument(0);
 
         $this->assertIsArray($options);
 
@@ -627,7 +627,7 @@ abstract class SentryExtensionTest extends TestCase
     public function testDsnOptionIsSetOnClientOptions(string $fixtureFile, $expectedResult): void
     {
         $container = $this->createContainerFromFixture($fixtureFile);
-        $optionsDefinition = $container->getDefinition('sentry.client.options');
+        $optionsDefinition = $container->getDefinition('mytracelight.client.options');
 
         $options = $optionsDefinition->getArgument(0);
 
@@ -668,8 +668,8 @@ abstract class SentryExtensionTest extends TestCase
         $this->assertFalse($container->hasDefinition(ConnectionConfigurator::class));
         $this->assertFalse($container->hasDefinition(TwigTracingExtension::class));
         $this->assertFalse($container->hasDefinition(TraceableHttpClient::class));
-        $this->assertFalse($container->getParameter('sentry.tracing.enabled'));
-        $this->assertEmpty($container->getParameter('sentry.tracing.dbal.connections'));
+        $this->assertFalse($container->getParameter('mytracelight.tracing.enabled'));
+        $this->assertEmpty($container->getParameter('mytracelight.tracing.dbal.connections'));
     }
 
     public function testTracingListenersResolveTheEnabledEnvVarAtRuntime(): void
@@ -693,7 +693,7 @@ abstract class SentryExtensionTest extends TestCase
 
         $this->assertTrue($container->hasDefinition(TracingDriverMiddleware::class));
         $this->assertTrue($container->hasDefinition(ConnectionConfigurator::class));
-        $this->assertNotEmpty($container->getParameter('sentry.tracing.dbal.connections'));
+        $this->assertNotEmpty($container->getParameter('mytracelight.tracing.dbal.connections'));
     }
 
     public function testTracingDriverConnectionFactoryReceivesIgnorePrepareSpansFlag(): void
@@ -704,7 +704,7 @@ abstract class SentryExtensionTest extends TestCase
         }
 
         $container = $this->createContainerFromFixture('dbal_tracing_enabled');
-        $definition = $container->getDefinition('sentry.tracing.dbal.connection_factory');
+        $definition = $container->getDefinition('mytracelight.tracing.dbal.connection_factory');
 
         $this->assertTrue($definition->getArgument(1));
     }
@@ -715,7 +715,7 @@ abstract class SentryExtensionTest extends TestCase
 
         $this->assertFalse($container->hasDefinition(TracingDriverMiddleware::class));
         $this->assertFalse($container->hasDefinition(ConnectionConfigurator::class));
-        $this->assertEmpty($container->getParameter('sentry.tracing.dbal.connections'));
+        $this->assertEmpty($container->getParameter('mytracelight.tracing.dbal.connections'));
     }
 
     public function testTwigTracingExtensionIsConfiguredWhenTwigTracingIsEnabled(): void
@@ -739,7 +739,7 @@ abstract class SentryExtensionTest extends TestCase
 
         $container = $this->createContainerFromFixture('http_client_tracing_enabled');
 
-        $this->assertTrue($container->getParameter('sentry.tracing.http_client.enabled'));
+        $this->assertTrue($container->getParameter('mytracelight.tracing.http_client.enabled'));
     }
 
     public function testTwigTracingExtensionIsRemovedWhenTwigTracingIsDisabled(): void
@@ -782,7 +782,7 @@ abstract class SentryExtensionTest extends TestCase
     public function testReleaseOption(string $fixtureFile, string $expectedRelease): void
     {
         $container = $this->createContainerFromFixture($fixtureFile);
-        $optionsDefinition = $container->getDefinition('sentry.client.options');
+        $optionsDefinition = $container->getDefinition('mytracelight.client.options');
         $options = $optionsDefinition->getArgument(0);
 
         $this->assertSame(Options::class, $optionsDefinition->getClass());
@@ -802,12 +802,12 @@ abstract class SentryExtensionTest extends TestCase
             '1.0.x-dev',
         ];
 
-        yield 'If the release option is unset and the SENTRY_RELEASE environment variable is set, then the latter is used as fallback' => [
+        yield 'If the release option is unset and the MYTRACELIGHT_RELEASE environment variable is set, then the latter is used as fallback' => [
             'release_option_fallback_to_env_var',
             '1.0.x-dev',
         ];
 
-        yield 'If both the release option and the SENTRY_RELEASE environment variable are unset, then the root package version is used as fallback' => [
+        yield 'If both the release option and the MYTRACELIGHT_RELEASE environment variable are unset, then the root package version is used as fallback' => [
             'release_option_fallback_to_composer_version',
             PrettyVersions::getRootPackageVersion()->getPrettyVersion(),
         ];
@@ -818,8 +818,8 @@ abstract class SentryExtensionTest extends TestCase
         $container = $this->createContainerFromFixture('sample_rate_env_var_processor');
 
         $this->assertTrue($container->getDefinition(SampleRateEnvVarProcessor::class)->hasTag('container.env_var_processor'));
-        $this->assertSame(0.5, $container->resolveEnvPlaceholders($container->getParameter('sentry_traces_sample_rate'), true));
-        $this->assertNull($container->resolveEnvPlaceholders($container->getParameter('sentry_profiles_sample_rate'), true));
+        $this->assertSame(0.5, $container->resolveEnvPlaceholders($container->getParameter('mytracelight_traces_sample_rate'), true));
+        $this->assertNull($container->resolveEnvPlaceholders($container->getParameter('mytracelight_profiles_sample_rate'), true));
     }
 
     private function createContainerFromFixture(string $fixtureFile): ContainerBuilder
@@ -833,7 +833,7 @@ abstract class SentryExtensionTest extends TestCase
             'doctrine.connections' => ['default'],
         ]));
 
-        $container->registerExtension(new SentryExtension());
+        $container->registerExtension(new MyTraceLightExtension());
         $container->getCompilerPassConfig()->setRemovingPasses([]);
         $container->getCompilerPassConfig()->setAfterRemovingPasses([]);
         $container->getCompilerPassConfig()->setOptimizationPasses([
@@ -856,7 +856,7 @@ abstract class SentryExtensionTest extends TestCase
     private function createDataCollectionOptions(ContainerBuilder $container): DataCollectionOptions
     {
         /** @var array{data_collection: array<string, mixed>} $options */
-        $options = $container->getDefinition('sentry.client.options')->getArgument(0);
+        $options = $container->getDefinition('mytracelight.client.options')->getArgument(0);
         $dataCollection = (new Options(['data_collection' => $options['data_collection']]))->getDataCollection();
 
         $this->assertNotNull($dataCollection);

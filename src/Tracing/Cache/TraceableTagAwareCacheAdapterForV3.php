@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Cache;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Cache;
 
-use Sentry\State\HubInterface;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Component\Cache\PruneableInterface;
 use Symfony\Component\Cache\ResettableInterface;
@@ -12,7 +12,7 @@ use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 /**
  * This implementation of a cache adapter aware of cache tags supports the
- * distributed tracing feature of Sentry.
+ * distributed tracing feature of MyTraceLight.
  *
  * @internal
  */

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App\Controller;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller;
 
 use Symfony\Component\HttpFoundation\Response;
 
-use function Sentry\trace_metrics;
+use function MyTraceLight\trace_metrics;
 
 class MetricsController
 {

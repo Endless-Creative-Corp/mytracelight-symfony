@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App;
 
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -38,7 +38,7 @@ class KernelWithMonologErrors extends Kernel
         if (interface_exists(MessageBusInterface::class) && self::VERSION_ID >= 40300) {
             $loader->load(__DIR__ . '/messenger.yml');
             $loader->load(static function ($container): void {
-                $container->loadFromExtension('sentry', ['messenger' => ['enabled' => false]]);
+                $container->loadFromExtension('mytracelight', ['messenger' => ['enabled' => false]]);
             });
         }
 

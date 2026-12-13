@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\SentryBundle\EventListener\KernelEventForwardCompatibilityTrait;
-use Sentry\SentryBundle\EventListener\SubRequestListener;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\MyTraceLightBundle\EventListener\KernelEventForwardCompatibilityTrait;
+use MyTraceLight\MyTraceLightBundle\EventListener\SubRequestListener;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\FinishRequestEvent;
 use Symfony\Component\HttpKernel\Event\RequestEvent;

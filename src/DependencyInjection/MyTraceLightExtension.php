@@ -2,35 +2,35 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\DependencyInjection;
+namespace MyTraceLight\MyTraceLightBundle\DependencyInjection;
 
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Jean85\PrettyVersions;
 use Monolog\Handler\AbstractHandler;
 use Psr\Log\NullLogger;
-use Sentry\Client;
-use Sentry\ClientBuilder;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\Integration\RequestFetcherInterface;
-use Sentry\Integration\RequestIntegration;
-use Sentry\Options;
-use Sentry\SentryBundle\EventListener\ConsoleListener;
-use Sentry\SentryBundle\EventListener\ErrorListener;
-use Sentry\SentryBundle\EventListener\LoginListener;
-use Sentry\SentryBundle\EventListener\MessengerListener;
-use Sentry\SentryBundle\EventListener\TracingConsoleListener;
-use Sentry\SentryBundle\EventListener\TracingRequestListener;
-use Sentry\SentryBundle\EventListener\TracingSubRequestListener;
-use Sentry\SentryBundle\Integration\IntegrationConfigurator;
-use Sentry\SentryBundle\Monolog\CapturedExceptionTracker;
-use Sentry\SentryBundle\Monolog\PhpErrorHandler;
-use Sentry\SentryBundle\Monolog\UncaughtExceptionHandler;
-use Sentry\SentryBundle\SentryBundle;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\ConnectionConfigurator;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
-use Sentry\SentryBundle\Tracing\Twig\TwigTracingExtension;
-use Sentry\Serializer\RepresentationSerializer;
-use Sentry\State\HubInterface;
+use MyTraceLight\Client;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\Integration\RequestFetcherInterface;
+use MyTraceLight\Integration\RequestIntegration;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightBundle\EventListener\ConsoleListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\ErrorListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\LoginListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\MessengerListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingConsoleListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingRequestListener;
+use MyTraceLight\MyTraceLightBundle\EventListener\TracingSubRequestListener;
+use MyTraceLight\MyTraceLightBundle\Integration\IntegrationConfigurator;
+use MyTraceLight\MyTraceLightBundle\Monolog\CapturedExceptionTracker;
+use MyTraceLight\MyTraceLightBundle\Monolog\PhpErrorHandler;
+use MyTraceLight\MyTraceLightBundle\Monolog\UncaughtExceptionHandler;
+use MyTraceLight\MyTraceLightBundle\MyTraceLightBundle;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\ConnectionConfigurator;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverMiddleware;
+use MyTraceLight\MyTraceLightBundle\Tracing\Twig\TwigTracingExtension;
+use MyTraceLight\Serializer\RepresentationSerializer;
+use MyTraceLight\State\HubInterface;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 use Symfony\Component\Cache\CacheItem;
 use Symfony\Component\Config\FileLocator;
@@ -42,13 +42,21 @@ use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpKernel\DependencyInjection\ConfigurableExtension;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class SentryExtension extends ConfigurableExtension
+final class MyTraceLightExtension extends ConfigurableExtension
 {
-    public const MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID = 'sentry.monolog.php_error_handler';
+    public const MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID = 'mytracelight.monolog.php_error_handler';
 
-    public const MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID = 'sentry.monolog.uncaught_exception_handler';
+    public const MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID = 'mytracelight.monolog.uncaught_exception_handler';
 
-    public const MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID = 'sentry.monolog.captured_exception_tracker';
+    public const MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID = 'mytracelight.monolog.captured_exception_tracker';
+
+    /**
+     * The default alias derived from the class name would be "my_trace_light".
+     */
+    public function getAlias(): string
+    {
+        return 'mytracelight';
+    }
 
     /**
      * {@inheritdoc}
@@ -63,7 +71,7 @@ final class SentryExtension extends ConfigurableExtension
      */
     public function getNamespace(): string
     {
-        return 'https://sentry.io/schema/dic/sentry-symfony';
+        return 'https://mytracelight.my.id/schema/dic/mytracelight-symfony';
     }
 
     /**
@@ -76,13 +84,13 @@ final class SentryExtension extends ConfigurableExtension
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yaml');
 
-        if (!$container->hasParameter('env(SENTRY_RELEASE)')) {
-            $container->setParameter('env(SENTRY_RELEASE)', PrettyVersions::getRootPackageVersion()->getPrettyVersion());
+        if (!$container->hasParameter('env(MYTRACELIGHT_RELEASE)')) {
+            $container->setParameter('env(MYTRACELIGHT_RELEASE)', PrettyVersions::getRootPackageVersion()->getPrettyVersion());
         }
 
         // Remove Twig extension service if Twig is not installed to avoid autoloading failures on Symfony 8
         if (!class_exists(\Twig\Extension\AbstractExtension::class)) {
-            $container->removeDefinition(\Sentry\SentryBundle\Twig\SentryExtension::class);
+            $container->removeDefinition(\MyTraceLight\MyTraceLightBundle\Twig\MyTraceLightExtension::class);
         }
 
         $this->registerConfiguration($container, $mergedConfig);
@@ -205,27 +213,27 @@ final class SentryExtension extends ConfigurableExtension
         $options['integrations'] = new Reference(IntegrationConfigurator::class);
 
         $container
-            ->register('sentry.client.options', Options::class)
+            ->register('mytracelight.client.options', Options::class)
             ->setPublic(false)
             ->setArgument(0, $options);
 
         $representationSerializerDefinition = (new Definition(RepresentationSerializer::class))
             ->setPublic(false)
-            ->setArgument(0, new Reference('sentry.client.options'));
+            ->setArgument(0, new Reference('mytracelight.client.options'));
 
         $loggerReference = null === $config['logger']
             ? new Reference(NullLogger::class, ContainerBuilder::IGNORE_ON_INVALID_REFERENCE)
             : new Reference($config['logger']);
 
         $clientBuilderDefinition = (new Definition(ClientBuilder::class))
-            ->setArgument(0, new Reference('sentry.client.options'))
-            ->addMethodCall('setSdkIdentifier', [SentryBundle::SDK_IDENTIFIER])
-            ->addMethodCall('setSdkVersion', [SentryBundle::SDK_VERSION])
+            ->setArgument(0, new Reference('mytracelight.client.options'))
+            ->addMethodCall('setSdkIdentifier', [MyTraceLightBundle::SDK_IDENTIFIER])
+            ->addMethodCall('setSdkVersion', [MyTraceLightBundle::SDK_VERSION])
             ->addMethodCall('setRepresentationSerializer', [$representationSerializerDefinition])
             ->addMethodCall('setLogger', [$loggerReference]);
 
         $container
-            ->setDefinition('sentry.client', new Definition(Client::class))
+            ->setDefinition('mytracelight.client', new Definition(Client::class))
             ->setPublic(false)
             ->setFactory([$clientBuilderDefinition, 'getClient']);
     }
@@ -304,7 +312,7 @@ final class SentryExtension extends ConfigurableExtension
         /** @var bool|string $tracingEnabled */
         $tracingEnabled = $config['enabled'];
 
-        $container->setParameter('sentry.tracing.enabled', $tracingEnabled);
+        $container->setParameter('mytracelight.tracing.enabled', $tracingEnabled);
 
         // If an env placeholder is used here, it will resolve to true. Only an explicit
         // 'false' will remove the definition
@@ -340,18 +348,18 @@ final class SentryExtension extends ConfigurableExtension
             throw new \LogicException('DBAL tracing support cannot be enabled because the doctrine/doctrine-bundle Composer package is not installed.');
         }
 
-        $container->setParameter('sentry.tracing.dbal.enabled', $isConfigEnabled);
-        $container->setParameter('sentry.tracing.dbal.connections', $isConfigEnabled ? $dbalConfig['connections'] : []);
+        $container->setParameter('mytracelight.tracing.dbal.enabled', $isConfigEnabled);
+        $container->setParameter('mytracelight.tracing.dbal.connections', $isConfigEnabled ? $dbalConfig['connections'] : []);
 
-        $factoryServiceId = 'sentry.tracing.dbal.connection_factory';
+        $factoryServiceId = 'mytracelight.tracing.dbal.connection_factory';
         if ($container->hasDefinition($factoryServiceId)) {
             $ignorePrepareSpans = $isConfigEnabled ? $dbalConfig['ignore_prepare_spans'] : false;
-            $factoryClass = \Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryForV2V3::class;
+            $factoryClass = \MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryForV2V3::class;
 
             // On Symfony 8+, the container validates FQCN-like service IDs at compile time. Classes provided
             // via aliases.php aren’t considered during this check, so FQCN IDs without loadable classes fail
             if (class_exists(\Doctrine\DBAL\Result::class) && !interface_exists(\Doctrine\DBAL\VersionAwarePlatformDriver::class)) {
-                $factoryClass = \Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryForV4::class;
+                $factoryClass = \MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryForV4::class;
             }
 
             $container->getDefinition($factoryServiceId)
@@ -398,7 +406,7 @@ final class SentryExtension extends ConfigurableExtension
             throw new \LogicException('Cache tracing support cannot be enabled because the symfony/cache Composer package is not installed.');
         }
 
-        $container->setParameter('sentry.tracing.cache.enabled', $isConfigEnabled);
+        $container->setParameter('mytracelight.tracing.cache.enabled', $isConfigEnabled);
     }
 
     /**
@@ -415,7 +423,7 @@ final class SentryExtension extends ConfigurableExtension
             throw new \LogicException('Http client tracing support cannot be enabled because the symfony/http-client Composer package is not installed.');
         }
 
-        $container->setParameter('sentry.tracing.http_client.enabled', $isConfigEnabled);
+        $container->setParameter('mytracelight.tracing.http_client.enabled', $isConfigEnabled);
     }
 
     /**

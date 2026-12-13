@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Twig;
+namespace MyTraceLight\MyTraceLightBundle\Twig;
 
-use Sentry\State\HubInterface;
+use MyTraceLight\State\HubInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
-use function Sentry\getBaggage;
-use function Sentry\getTraceparent;
+use function MyTraceLight\getBaggage;
+use function MyTraceLight\getTraceparent;
 
-final class SentryExtension extends AbstractExtension
+final class MyTraceLightExtension extends AbstractExtension
 {
     /**
      * @param HubInterface $hub The current hub
@@ -28,9 +28,9 @@ final class SentryExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sentry_trace_meta', [$this, 'getTraceMeta'], ['is_safe' => ['html']]),
-            new TwigFunction('sentry_w3c_trace_meta', [$this, 'getW3CTraceMeta'], ['is_safe' => ['html']]),
-            new TwigFunction('sentry_baggage_meta', [$this, 'getBaggageMeta'], ['is_safe' => ['html']]),
+            new TwigFunction('mytracelight_trace_meta', [$this, 'getTraceMeta'], ['is_safe' => ['html']]),
+            new TwigFunction('mytracelight_w3c_trace_meta', [$this, 'getW3CTraceMeta'], ['is_safe' => ['html']]),
+            new TwigFunction('mytracelight_baggage_meta', [$this, 'getBaggageMeta'], ['is_safe' => ['html']]),
         ];
     }
 

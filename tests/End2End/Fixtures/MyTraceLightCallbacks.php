@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\Fixtures;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\Fixtures;
 
-use Sentry\Metrics\Types\Metric;
+use MyTraceLight\Metrics\Types\Metric;
 
-class SentryCallbacks
+class MyTraceLightCallbacks
 {
     public static function getBeforeSendMetric(): callable
     {

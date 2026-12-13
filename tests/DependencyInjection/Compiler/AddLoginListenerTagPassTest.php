@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Compiler;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\SentryBundle\DependencyInjection\Compiler\AddLoginListenerTagPass;
-use Sentry\SentryBundle\EventListener\LoginListener;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler\AddLoginListenerTagPass;
+use MyTraceLight\MyTraceLightBundle\EventListener\LoginListener;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\Security\Core\Event\AuthenticationSuccessEvent;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;

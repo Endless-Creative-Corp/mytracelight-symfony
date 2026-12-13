@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\SentrySdk;
-use Sentry\State\HubInterface;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Event\TerminateEvent;
 use Symfony\Contracts\Service\ResetInterface;
@@ -36,7 +36,7 @@ final class RuntimeContextListener implements ResetInterface
             return;
         }
 
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
     }
 
     public function handleKernelTerminateEvent(TerminateEvent $event): void
@@ -45,11 +45,11 @@ final class RuntimeContextListener implements ResetInterface
             return;
         }
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
     }
 
     public function reset(): void
     {
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
     }
 }

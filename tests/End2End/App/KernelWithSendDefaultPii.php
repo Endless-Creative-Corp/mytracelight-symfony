@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App;
 
 use Symfony\Component\Config\Loader\LoaderInterface;
 

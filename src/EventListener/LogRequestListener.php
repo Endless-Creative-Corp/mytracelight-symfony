@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\Logs\Logs;
+use MyTraceLight\Logs\Logs;
 use Symfony\Component\HttpKernel\Event\TerminateEvent;
 
 /**
- * RequestListener for sentry log related events.
+ * RequestListener for mytracelight log related events.
  */
 class LogRequestListener
 {

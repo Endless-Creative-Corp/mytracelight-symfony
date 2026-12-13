@@ -2,38 +2,38 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle;
+namespace MyTraceLight\MyTraceLightBundle;
 
 use Doctrine\DBAL\Result;
 use Doctrine\DBAL\VersionAwarePlatformDriver;
-use Sentry\SentryBundle\Tracing\Cache\TraceableCacheAdapter;
-use Sentry\SentryBundle\Tracing\Cache\TraceableCacheAdapterForV2;
-use Sentry\SentryBundle\Tracing\Cache\TraceableCacheAdapterForV3;
-use Sentry\SentryBundle\Tracing\Cache\TraceableTagAwareCacheAdapter;
-use Sentry\SentryBundle\Tracing\Cache\TraceableTagAwareCacheAdapterForV2;
-use Sentry\SentryBundle\Tracing\Cache\TraceableTagAwareCacheAdapterForV3;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriver;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnection;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactory;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryForV2V3;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryForV4;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionForV2V3;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionForV4;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverForV2;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverForV3;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingDriverForV4;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingStatement;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingStatementForV2;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingStatementForV3;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\TracingStatementForV4;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableHttpClient;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableHttpClientForV4;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableHttpClientForV5;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableHttpClientForV6;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableResponse;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableResponseForV4;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableResponseForV5;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableResponseForV6;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableCacheAdapter;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableCacheAdapterForV2;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableCacheAdapterForV3;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableTagAwareCacheAdapter;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableTagAwareCacheAdapterForV2;
+use MyTraceLight\MyTraceLightBundle\Tracing\Cache\TraceableTagAwareCacheAdapterForV3;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriver;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnection;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactory;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryForV2V3;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionFactoryForV4;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionForV2V3;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverConnectionForV4;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverForV2;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverForV3;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingDriverForV4;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingStatement;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingStatementForV2;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingStatementForV3;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\TracingStatementForV4;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableHttpClient;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableHttpClientForV4;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableHttpClientForV5;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableHttpClientForV6;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableResponse;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableResponseForV4;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableResponseForV5;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableResponseForV6;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\DoctrineProvider;
 use Symfony\Component\HttpClient\HttpClient;
@@ -44,7 +44,7 @@ if (interface_exists(AdapterInterface::class)) {
     if (!class_exists(DoctrineProvider::class, false) && version_compare(\PHP_VERSION, '8.0.0', '>=')) {
         if (!class_exists(TraceableCacheAdapter::class, false)) {
             if (interface_exists('Symfony\\Contracts\\Cache\\NamespacedPoolInterface')) {
-                class_alias('Sentry\\SentryBundle\\Tracing\\Cache\\TraceableCacheAdapterForV3WithNamespace', TraceableCacheAdapter::class);
+                class_alias('MyTraceLight\\MyTraceLightBundle\\Tracing\\Cache\\TraceableCacheAdapterForV3WithNamespace', TraceableCacheAdapter::class);
             } else {
                 class_alias(TraceableCacheAdapterForV3::class, TraceableCacheAdapter::class);
             }
@@ -52,7 +52,7 @@ if (interface_exists(AdapterInterface::class)) {
 
         if (!class_exists(TraceableTagAwareCacheAdapter::class, false)) {
             if (interface_exists('Symfony\\Contracts\\Cache\\NamespacedPoolInterface')) {
-                class_alias('Sentry\\SentryBundle\\Tracing\\Cache\\TraceableTagAwareCacheAdapterForV3WithNamespace', TraceableTagAwareCacheAdapter::class);
+                class_alias('MyTraceLight\\MyTraceLightBundle\\Tracing\\Cache\\TraceableTagAwareCacheAdapterForV3WithNamespace', TraceableTagAwareCacheAdapter::class);
             } else {
                 class_alias(TraceableTagAwareCacheAdapterForV3::class, TraceableTagAwareCacheAdapter::class);
             }

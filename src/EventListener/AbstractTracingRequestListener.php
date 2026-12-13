@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\HttpSpanDataCollector;
-use Sentry\DataCollection\HttpUrlCollector;
-use Sentry\DataCollection\KeyValueDataFilter;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Span;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\HttpSpanDataCollector;
+use MyTraceLight\DataCollection\HttpUrlCollector;
+use MyTraceLight\DataCollection\KeyValueDataFilter;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Span;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;

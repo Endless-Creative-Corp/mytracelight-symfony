@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
 use Monolog\Handler\BufferHandler;
 use Symfony\Component\Console\ConsoleEvents;
@@ -14,7 +14,7 @@ use Symfony\Component\HttpKernel\Event\TerminateEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
- * Class that wraps Sentry monolog handlers to flush them for certain lifecycle events.
+ * Class that wraps MyTraceLight monolog handlers to flush them for certain lifecycle events.
  * This is required to emit proper scope based information like tags and breadcrumbs.
  *
  * Without this class, buffered monolog messages are flushed when the request finishes at which

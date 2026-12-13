@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Compiler;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\SentryBundle\DependencyInjection\Compiler\HttpClientTracingPass;
-use Sentry\SentryBundle\Tracing\HttpClient\TraceableHttpClient;
-use Sentry\State\HubInterface;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler\HttpClientTracingPass;
+use MyTraceLight\MyTraceLightBundle\Tracing\HttpClient\TraceableHttpClient;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -145,8 +145,8 @@ final class HttpClientTracingPassTest extends TestCase
     {
         $container = new ContainerBuilder();
         $container->addCompilerPass(new HttpClientTracingPass());
-        $container->setParameter('sentry.tracing.enabled', $isTracingEnabled);
-        $container->setParameter('sentry.tracing.http_client.enabled', $isHttpClientTracingEnabled);
+        $container->setParameter('mytracelight.tracing.enabled', $isTracingEnabled);
+        $container->setParameter('mytracelight.tracing.http_client.enabled', $isHttpClientTracingEnabled);
 
         $container->register(HubInterface::class, HubInterface::class)
             ->setPublic(true);

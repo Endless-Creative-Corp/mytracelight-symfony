@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Serializer;
+namespace MyTraceLight\MyTraceLightBundle\Serializer;
 
 use Symfony\Component\Console\Input\InputInterface;
 

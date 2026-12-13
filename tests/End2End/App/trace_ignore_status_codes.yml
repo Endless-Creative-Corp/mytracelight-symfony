@@ -1,4 +1,4 @@
-sentry:
+mytracelight:
   options:
     trace_ignore_status_codes:
       - 404

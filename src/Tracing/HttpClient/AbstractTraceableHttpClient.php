@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\HttpClient;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\HttpClient;
 
 use GuzzleHttp\Psr7\Uri;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerInterface;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\HttpSpanDataCollector;
-use Sentry\DataCollection\HttpUrlCollector;
-use Sentry\Options;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\SpanContext;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\HttpSpanDataCollector;
+use MyTraceLight\DataCollection\HttpUrlCollector;
+use MyTraceLight\Options;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\SpanContext;
 use Symfony\Component\HttpClient\Response\ResponseStream;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 use Symfony\Contracts\HttpClient\ResponseStreamInterface;
 use Symfony\Contracts\Service\ResetInterface;
 
-use function Sentry\getBaggage;
-use function Sentry\getTraceparent;
+use function MyTraceLight\getBaggage;
+use function MyTraceLight\getTraceparent;
 
 /**
  * This is an implementation of the {@see HttpClientInterface} that decorates

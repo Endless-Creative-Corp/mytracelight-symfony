@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Tracing\Twig;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Tracing\Twig;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\SentryBundle\Tracing\Twig\TwigTracingExtension;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\MyTraceLightBundle\Tracing\Twig\TwigTracingExtension;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 use Twig\Profiler\Profile;
 

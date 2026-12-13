@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler;
 
 use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Component\DependencyInjection\ChildDefinition;
@@ -18,7 +18,7 @@ final class CacheTracingPass implements CompilerPassInterface
      */
     public function process(ContainerBuilder $container): void
     {
-        if (!$container->getParameter('sentry.tracing.cache.enabled')) {
+        if (!$container->getParameter('mytracelight.tracing.cache.enabled')) {
             return;
         }
 
@@ -36,9 +36,9 @@ final class CacheTracingPass implements CompilerPassInterface
             }
 
             if (is_subclass_of($definitionClass, TagAwareAdapterInterface::class)) {
-                $traceableCachePoolDefinition = new ChildDefinition('sentry.tracing.traceable_tag_aware_cache_adapter');
+                $traceableCachePoolDefinition = new ChildDefinition('mytracelight.tracing.traceable_tag_aware_cache_adapter');
             } else {
-                $traceableCachePoolDefinition = new ChildDefinition('sentry.tracing.traceable_cache_adapter');
+                $traceableCachePoolDefinition = new ChildDefinition('mytracelight.tracing.traceable_cache_adapter');
             }
 
             $traceableCachePoolDefinition->setDecoratedService($serviceId);

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\EventListener\Fixtures;
+namespace MyTraceLight\MyTraceLightBundle\Tests\EventListener\Fixtures;
 
 use Symfony\Component\Security\Core\User\UserInterface;
 

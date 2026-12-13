@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\ExceptionMechanism;
-use Sentry\State\HubInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\ExceptionMechanism;
+use MyTraceLight\State\HubInterface;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 
 /**
- * This listener listens for error events and logs them to Sentry.
+ * This listener listens for error events and logs them to MyTraceLight.
  */
 final class ErrorListener
 {

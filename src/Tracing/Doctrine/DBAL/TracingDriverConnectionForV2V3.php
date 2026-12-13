@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver\Connection as DriverConnectionInterface;
 use Doctrine\DBAL\Driver\Result;
 use Doctrine\DBAL\Driver\Statement;
 use Doctrine\DBAL\ParameterType;
-use Sentry\State\HubInterface;
-use Sentry\Tracing\SpanContext;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tracing\SpanContext;
 
 /**
  * This implementation wraps a driver connection and adds distributed tracing

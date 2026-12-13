@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App\Callback;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Callback;
 
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\Exception\SilencedErrorException;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\Exception\SilencedErrorException;
 
 class IgnoreSilencedDeprecationBeforeSendCallback
 {

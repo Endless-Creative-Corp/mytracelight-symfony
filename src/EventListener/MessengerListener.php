@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\EventListener;
+namespace MyTraceLight\MyTraceLightBundle\EventListener;
 
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\ExceptionMechanism;
-use Sentry\SentrySdk;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\ExceptionMechanism;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 use Symfony\Component\Messenger\Event\WorkerMessageFailedEvent;
 use Symfony\Component\Messenger\Event\WorkerMessageHandledEvent;
 use Symfony\Component\Messenger\Event\WorkerMessageReceivedEvent;
@@ -128,7 +128,7 @@ final class MessengerListener
     public function handleWorkerMessageReceivedEvent(WorkerMessageReceivedEvent $event): void
     {
         if ($this->isolateContextByMessage) {
-            SentrySdk::startContext();
+            MyTraceLightSdk::startContext();
         }
 
         if ($this->isolateBreadcrumbsByMessage) {
@@ -137,13 +137,13 @@ final class MessengerListener
     }
 
     /**
-     * Creates Sentry events from the given exception.
+     * Creates MyTraceLight events from the given exception.
      *
      * Unpacks multiple exceptions wrapped in a HandlerFailedException and notifies
-     * Sentry of each individual exception.
+     * MyTraceLight of each individual exception.
      *
      * If the message will be retried the exceptions will be marked as handled
-     * in Sentry.
+     * in MyTraceLight.
      */
     private function captureException(\Throwable $exception, bool $willRetry): void
     {
@@ -174,7 +174,7 @@ final class MessengerListener
     private function finishMessageHandling(bool $shouldFlushClient): void
     {
         if ($this->isolateContextByMessage) {
-            SentrySdk::endContext();
+            MyTraceLightSdk::endContext();
 
             return;
         }

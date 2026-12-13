@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\DependencyInjection\Compiler;
+namespace MyTraceLight\MyTraceLightBundle\DependencyInjection\Compiler;
 
-use Sentry\SentryBundle\DependencyInjection\SentryExtension;
+use MyTraceLight\MyTraceLightBundle\DependencyInjection\MyTraceLightExtension;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
@@ -13,7 +13,7 @@ use Symfony\Component\DependencyInjection\Reference;
 /**
  * This compiler pass will register Monolog handler to handle exceptions through Monolog instead
  * of registering a global error handler. Symfony already registers an error handler itself and
- * there might be some issues when Sentry and Symfony both rely on having the error handler registered.
+ * there might be some issues when MyTraceLight and Symfony both rely on having the error handler registered.
  *
  * By using this approach, we can instead subscribe to messages produces by Symfony that will carry
  * the exception as context. This will give us more compatibility since we just add more handler.
@@ -22,7 +22,7 @@ use Symfony\Component\DependencyInjection\Reference;
  * channels to not miss exceptions.
  *
  * We will only listen to "internal" channels automatically, such as the `php` channel. We will not
- * listen to application channels by default. so adding ExceptionToSentryIssueHandler manually is still
+ * listen to application channels by default. so adding ExceptionToMyTraceLightIssueHandler manually is still
  * required if desired.
  *
  * There are deliberately 2 handlers that are registered in this compiler pass:
@@ -48,7 +48,7 @@ final class MonologErrorReportingPass implements CompilerPassInterface
 
     public function process(ContainerBuilder $container): void
     {
-        if (!$container->hasDefinition(SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID)) {
+        if (!$container->hasDefinition(MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID)) {
             return;
         }
 
@@ -57,8 +57,8 @@ final class MonologErrorReportingPass implements CompilerPassInterface
             self::PHP_ERROR_CHANNELS
         );
 
-        $uncaughtExceptionHandlerPushed = $this->pushHandler($container, SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID, $uncaughtExceptionChannels);
-        $phpErrorHandlerPushed = $this->pushHandler($container, SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID, self::PHP_ERROR_CHANNELS);
+        $uncaughtExceptionHandlerPushed = $this->pushHandler($container, MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID, $uncaughtExceptionChannels);
+        $phpErrorHandlerPushed = $this->pushHandler($container, MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID, self::PHP_ERROR_CHANNELS);
 
         if ($phpErrorHandlerPushed) {
             $this->enableScreamMode($container);
@@ -66,15 +66,15 @@ final class MonologErrorReportingPass implements CompilerPassInterface
 
         // Without MonologBundle, or without any of the channels, nothing uses the handlers
         if (!$uncaughtExceptionHandlerPushed) {
-            $container->removeDefinition(SentryExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID);
+            $container->removeDefinition(MyTraceLightExtension::MONOLOG_UNCAUGHT_EXCEPTION_HANDLER_SERVICE_ID);
         }
 
         if (!$phpErrorHandlerPushed) {
-            $container->removeDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID);
+            $container->removeDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID);
         }
 
         if (!$uncaughtExceptionHandlerPushed && !$phpErrorHandlerPushed) {
-            $container->removeDefinition(SentryExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID);
+            $container->removeDefinition(MyTraceLightExtension::MONOLOG_CAPTURED_EXCEPTION_TRACKER_SERVICE_ID);
         }
     }
 
@@ -137,7 +137,7 @@ final class MonologErrorReportingPass implements CompilerPassInterface
     private function enableScreamMode(ContainerBuilder $container): void
     {
         /** @var array<string, mixed> $options */
-        $options = $container->getDefinition('sentry.client.options')->getArgument(0);
+        $options = $container->getDefinition('mytracelight.client.options')->getArgument(0);
 
         if (true !== $container->getParameterBag()->resolveValue($options['capture_silenced_errors'] ?? false)) {
             return;
@@ -170,7 +170,7 @@ final class MonologErrorReportingPass implements CompilerPassInterface
         }
 
         if ($forcedScreamMode) {
-            $container->getDefinition(SentryExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID)->replaceArgument(2, false);
+            $container->getDefinition(MyTraceLightExtension::MONOLOG_PHP_ERROR_HANDLER_SERVICE_ID)->replaceArgument(2, false);
         }
     }
 

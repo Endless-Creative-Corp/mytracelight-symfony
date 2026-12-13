@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Monolog;
+namespace MyTraceLight\MyTraceLightBundle\Monolog;
 
 /**
  * Shared by the Monolog handlers reporting errors: some versions of Symfony log the same error twice, to different

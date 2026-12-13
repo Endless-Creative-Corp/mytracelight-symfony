@@ -1,7 +1,7 @@
 services:
-    Sentry\SentryBundle\Tests\DependencyInjection\Fixtures\StubEnvVarLoader:
+    MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection\Fixtures\StubEnvVarLoader:
         arguments:
-            - { SENTRY_RELEASE: 1.0.x-dev }
+            - { MYTRACELIGHT_RELEASE: 1.0.x-dev }
         tags:
             - { name: container.env_var_loader }
 
@@ -12,5 +12,5 @@ services:
         tags:
             - { name: container.env_var_processor }
 
-sentry:
+mytracelight:
     options: ~

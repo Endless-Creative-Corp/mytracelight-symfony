@@ -2,10 +2,10 @@
 
 <container xmlns="http://symfony.com/schema/dic/services"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-           xmlns:sentry="https://sentry.io/schema/dic/sentry-symfony"
+           xmlns:mytracelight="https://mytracelight.my.id/schema/dic/mytracelight-symfony"
            xsi:schemaLocation="http://symfony.com/schema/dic/services https://symfony.com/schema/dic/services/services-1.0.xsd
-                               https://sentry.io/schema/dic/sentry-symfony https://sentry.io/schema/dic/sentry-symfony/sentry-1.0.xsd">
+                               https://mytracelight.my.id/schema/dic/mytracelight-symfony https://mytracelight.my.id/schema/dic/mytracelight-symfony/mytracelight-1.0.xsd">
 
-    <sentry:config dsn="null">
-    </sentry:config>
+    <mytracelight:config dsn="null">
+    </mytracelight:config>
 </container>

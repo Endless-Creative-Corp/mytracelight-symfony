@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End;
 
-use Sentry\Event;
-use Sentry\Logs\Log;
-use Sentry\SentryBundle\Tests\End2End\App\KernelWithExtraConfig;
+use MyTraceLight\Event;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\MyTraceLightBundle\Tests\End2End\App\KernelWithExtraConfig;
 use Symfony\Bundle\FrameworkBundle\Client;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;

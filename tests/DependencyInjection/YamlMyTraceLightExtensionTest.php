@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\DependencyInjection;
+namespace MyTraceLight\MyTraceLightBundle\Tests\DependencyInjection;
 
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
-final class YamlSentryExtensionTest extends SentryExtensionTest
+final class YamlMyTraceLightExtensionTest extends MyTraceLightExtensionTest
 {
     protected function loadFixture(ContainerBuilder $container, string $fixtureFile): void
     {

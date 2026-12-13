@@ -1,4 +1,4 @@
-sentry:
+mytracelight:
   options:
     send_default_pii: true
     data_collection:

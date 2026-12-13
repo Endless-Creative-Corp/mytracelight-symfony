@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 /** @var ContainerBuilder $container */
-$container->loadFromExtension('sentry', [
+$container->loadFromExtension('mytracelight', [
     'register_monolog_handler' => true,
     'messenger' => [
         'capture_soft_fails' => false,

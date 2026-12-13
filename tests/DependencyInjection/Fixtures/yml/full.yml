@@ -1,19 +1,19 @@
-sentry:
-    dsn: https://examplePublicKey@o0.ingest.sentry.io/0
+mytracelight:
+    dsn: https://examplePublicKey@o0.ingest.mytracelight.my.id/0
     logger: app.logger
     options:
         integrations:
-            - App\Sentry\Integration\FooIntegration
-            - Sentry\Integration\OTLPIntegration
+            - App\MyTraceLight\Integration\FooIntegration
+            - MyTraceLight\Integration\OTLPIntegration
         default_integrations: false
         prefixes:
             - '%kernel.project_dir%'
         sample_rate: 1
         enable_tracing: true
         traces_sample_rate: 1
-        traces_sampler: App\Sentry\Tracing\TracesSampler
+        traces_sampler: App\MyTraceLight\Tracing\TracesSampler
         profiles_sample_rate: 1
-        profiles_sampler: App\Sentry\Profiling\ProfilesSampler
+        profiles_sampler: App\MyTraceLight\Profiling\ProfilesSampler
         profile_session_sample_rate: 1
         profile_lifecycle: trace
         enable_logs: true
@@ -23,7 +23,7 @@ sentry:
         attach_metric_code_locations: true
         context_lines: 0
         environment: development
-        logger: Sentry\Logger\DebugStdOutLogger
+        logger: MyTraceLight\Logger\DebugStdOutLogger
         spotlight: true
         spotlight_url: http://localhost:8969
         release: 4.0.x-dev
@@ -36,11 +36,11 @@ sentry:
         trace_ignore_status_codes:
             - 404
             - 403
-        before_send: App\Sentry\BeforeSendCallback
-        before_send_transaction: App\Sentry\BeforeSendTransactionCallback
-        before_send_check_in: App\Sentry\BeforeSendCheckInCallback
-        before_send_metrics: App\Sentry\BeforeSendMetricsCallback
-        before_send_log: App\Sentry\BeforeSendLogsCallback
+        before_send: App\MyTraceLight\BeforeSendCallback
+        before_send_transaction: App\MyTraceLight\BeforeSendTransactionCallback
+        before_send_check_in: App\MyTraceLight\BeforeSendCheckInCallback
+        before_send_metrics: App\MyTraceLight\BeforeSendMetricsCallback
+        before_send_log: App\MyTraceLight\BeforeSendLogsCallback
         trace_propagation_targets:
           - 'website.invalid'
         strict_trace_continuation: true
@@ -50,7 +50,7 @@ sentry:
         max_breadcrumbs: 1
         max_breadth: 500
         send_client_reports: true
-        before_breadcrumb: App\Sentry\BeforeBreadcrumbCallback
+        before_breadcrumb: App\MyTraceLight\BeforeBreadcrumbCallback
         in_app_exclude:
             - '%kernel.cache_dir%'
         in_app_include:
@@ -86,8 +86,8 @@ sentry:
                     - id
             frame_context_lines: 3
         max_value_length: 255
-        transport: App\Sentry\Transport
-        http_client: App\Sentry\HttpClient
+        transport: App\MyTraceLight\Transport
+        http_client: App\MyTraceLight\HttpClient
         http_proxy: proxy.example.com:8080
         http_proxy_authentication: user:password
         http_connect_timeout: 15
@@ -98,7 +98,7 @@ sentry:
         capture_silenced_errors: true
         max_request_body_size: 'none'
         class_serializers:
-            App\FooClass: App\Sentry\Serializer\FooClassSerializer
+            App\FooClass: App\MyTraceLight\Serializer\FooClassSerializer
     messenger:
         enabled: true
         capture_soft_fails: false

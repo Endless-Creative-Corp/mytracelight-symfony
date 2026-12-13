@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\Monolog;
+namespace MyTraceLight\MyTraceLightBundle\Tests\Monolog;
 
 use Monolog\Level as MonologLevel;
 use Monolog\Logger as MonologLogger;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LogLevel as PsrLogLevel;
-use Sentry\SentryBundle\Monolog\LogsHandler;
+use MyTraceLight\MyTraceLightBundle\Monolog\LogsHandler;
 
 final class LogsHandlerTest extends TestCase
 {

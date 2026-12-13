@@ -1,4 +1,4 @@
-sentry:
+mytracelight:
     options:
         integrations:
-            - Sentry\Integration\IgnoreErrorsIntegration
+            - MyTraceLight\Integration\IgnoreErrorsIntegration

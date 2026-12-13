@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver\Connection;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
@@ -10,7 +10,7 @@ use Doctrine\DBAL\Platforms\AbstractPlatform;
 /**
  * This interface defines a contract that must be implemented by all factories
  * supporting the creation of a Doctrine DBAL driver connection which is instrumented
- * to report performance information to Sentry.
+ * to report performance information to MyTraceLight.
  *
  * @phpstan-import-type Params from \Doctrine\DBAL\DriverManager as ConnectionParams
  */

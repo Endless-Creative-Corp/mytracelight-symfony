@@ -1,4 +1,4 @@
-sentry:
+mytracelight:
     options:
         data_collection:
             http_headers:

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tests\End2End\App\Controller;
+namespace MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller;
 
-use Sentry\SentrySdk;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -22,7 +22,7 @@ class MainController
     /**
      * @var HubInterface
      */
-    private $sentry;
+    private $mytracelight;
 
     /**
      * @var RequestStack
@@ -34,9 +34,9 @@ class MainController
      */
     private $kernel;
 
-    public function __construct(HubInterface $sentry, RequestStack $requestStack, HttpKernelInterface $kernel)
+    public function __construct(HubInterface $mytracelight, RequestStack $requestStack, HttpKernelInterface $kernel)
     {
-        $this->sentry = $sentry;
+        $this->mytracelight = $mytracelight;
         $this->requestStack = $requestStack;
         $this->kernel = $kernel;
     }
@@ -60,7 +60,7 @@ class MainController
 
     public function index(): Response
     {
-        $this->sentry->captureMessage('Hello there');
+        $this->mytracelight->captureMessage('Hello there');
 
         return new Response('Hello there');
     }
@@ -95,7 +95,7 @@ class MainController
 
     public function failingSubrequest(): Response
     {
-        $this->sentry->configureScope(static function (Scope $scope): void {
+        $this->mytracelight->configureScope(static function (Scope $scope): void {
             $scope->setTag('sub_request', 'outer');
         });
 
@@ -105,7 +105,7 @@ class MainController
             // The router fails before a scope is pushed for the sub-request
         }
 
-        $this->sentry->captureMessage('After the failed sub-request');
+        $this->mytracelight->captureMessage('After the failed sub-request');
 
         return new Response('Hello there');
     }
@@ -141,7 +141,7 @@ class MainController
         $requestTag = (string) $request->query->get('request', 'none');
         $leakTag = $request->query->get('leak');
 
-        $this->sentry->configureScope(static function (Scope $scope) use ($requestTag, $leakTag): void {
+        $this->mytracelight->configureScope(static function (Scope $scope) use ($requestTag, $leakTag): void {
             $scope->setTag('runtime.request', $requestTag);
 
             if (\is_string($leakTag) && '' !== $leakTag) {
@@ -149,10 +149,10 @@ class MainController
             }
         });
 
-        $this->sentry->captureMessage('Runtime context check');
+        $this->mytracelight->captureMessage('Runtime context check');
 
         return new JsonResponse([
-            'runtime_context_id' => SentrySdk::getCurrentRuntimeContext()->getId(),
+            'runtime_context_id' => MyTraceLightSdk::getCurrentRuntimeContext()->getId(),
         ]);
     }
 }

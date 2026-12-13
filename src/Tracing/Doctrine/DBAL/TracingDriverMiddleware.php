@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry\SentryBundle\Tracing\Doctrine\DBAL;
+namespace MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL;
 
 use Doctrine\DBAL\Driver;
-use Sentry\SentryBundle\Tracing\Doctrine\DBAL\Compatibility\MiddlewareInterface;
-use Sentry\State\HubInterface;
+use MyTraceLight\MyTraceLightBundle\Tracing\Doctrine\DBAL\Compatibility\MiddlewareInterface;
+use MyTraceLight\State\HubInterface;
 
 /**
  * This middleware wraps a {@see Driver} instance into one that
- * supports the distributed tracing feature of Sentry.
+ * supports the distributed tracing feature of MyTraceLight.
  *
  * @internal since version 4.2
  */

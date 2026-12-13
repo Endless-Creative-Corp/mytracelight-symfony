@@ -1,37 +1,37 @@
-sentry:
+mytracelight:
   tracing:
     enabled: true
   options:
     traces_sample_rate: 1
 
 services:
-  Sentry\SentryBundle\Tests\End2End\App\Controller\TracingController:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingController:
     arguments:
-      $hub: '@Sentry\State\HubInterface'
+      $hub: '@MyTraceLight\State\HubInterface'
       $connection: '@?doctrine.dbal.default_connection'
     tags:
       - { name: controller.service_arguments }
 
-  Sentry\SentryBundle\Tests\End2End\App\Controller\SubRequestController:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\SubRequestController:
     arguments:
-      $hub: '@Sentry\State\HubInterface'
+      $hub: '@MyTraceLight\State\HubInterface'
       $httpKernel: '@http_kernel'
     tags:
       - { name: controller.service_arguments }
 
-  Sentry\SentryBundle\Tests\End2End\App\Controller\TracingCacheController:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\TracingCacheController:
     arguments:
       $cache: '@cache.app'
       $connection: '@?doctrine.dbal.default_connection'
     tags:
       - { name: controller.service_arguments }
 
-  Sentry\SentryBundle\Tests\End2End\App\Controller\PsrTracingCacheController:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\PsrTracingCacheController:
     autowire: true
     tags:
       - { name: controller.service_arguments }
 
-  Sentry\SentryBundle\Tests\End2End\App\Controller\NamespacedCacheController:
+  MyTraceLight\MyTraceLightBundle\Tests\End2End\App\Controller\NamespacedCacheController:
     arguments:
       $cache: '@cache.app.taggable'
     tags:
