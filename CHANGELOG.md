@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Rebranded as MyTraceLight (based on upstream 5.17.2)
+
 ## 5.17.2
 
 The Sentry SDK team is happy to announce the immediate availability of Sentry Symfony SDK v5.17.2.
