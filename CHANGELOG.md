@@ -425,7 +425,7 @@ The Sentry SDK team is thrilled to announce the immediate availability of Sentry
 Please refer to the [UPGRADE-5.0.md](https://github.com/getsentry/sentry-symfony/blob/master/UPGRADE-5.0.md) guide for a complete list of breaking changes.
 
 This version adds support for the underlying [Sentry PHP SDK v4.0](https://github.com/getsentry/sentry-php).
-Please refer to the PHP SDK [sentry-php/UPGRADE-4.0.md](https://github.com/getsentry/sentry-php/blob/master/UPGRADE-4.0.md) guide for a complete list of breaking changes.
+Please refer to the PHP SDK [sentry-php/UPGRADE-4.0.md](https://github.com/enrichoalkalas01/mytracelight-php/blob/main/UPGRADE-4.0.md) guide for a complete list of breaking changes.
 
 - This version exclusively uses the [envelope endpoint](https://develop.sentry.dev/sdk/envelopes/) to send event data to Sentry.
 
