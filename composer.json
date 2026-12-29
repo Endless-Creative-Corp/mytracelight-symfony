@@ -19,7 +19,7 @@
     "repositories": [
         {
             "type": "vcs",
-            "url": "https://github.com/enrichoalkalas01/mytracelight-php.git",
+            "url": "https://github.com/Endless-Creative-Corp/mytracelight-php.git",
             "no-api": true
         }
     ],

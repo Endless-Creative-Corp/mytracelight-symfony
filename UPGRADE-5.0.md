@@ -1,7 +1,7 @@
 # Upgrade 4.x to 5.0
 
-This version adds support for the underlying [MyTraceLight PHP SDK v4.0](https://github.com/enrichoalkalas01/mytracelight-php).
-Please refer to the PHP SDK [mytracelight-php/UPGRADE-4.0.md](https://github.com/enrichoalkalas01/mytracelight-php/blob/main/UPGRADE-4.0.md) guide for a complete list of breaking changes.
+This version adds support for the underlying [MyTraceLight PHP SDK v4.0](https://github.com/Endless-Creative-Corp/mytracelight-php).
+Please refer to the PHP SDK [mytracelight-php/UPGRADE-4.0.md](https://github.com/Endless-Creative-Corp/mytracelight-php/blob/main/UPGRADE-4.0.md) guide for a complete list of breaking changes.
 
 - This version exclusively uses the [envelope endpoint](https://develop.sentry.dev/sdk/envelopes/) to send event data to MyTraceLight.
 

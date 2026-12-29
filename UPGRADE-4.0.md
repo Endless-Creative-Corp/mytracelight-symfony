@@ -1,7 +1,7 @@
 # Upgrade 3.x to 4.0
 
 - Bumped the required version of `mytracelight/mytracelight` to `^3.0`: this version relies on the [envelope endpoint](https://develop.sentry.dev/sdk/envelopes/); if you are
-using an on-premise installation it requires MyTraceLight version `>= v20.6.0` to work; if you are using [mytracelight.my.id](https://mytracelight.my.id) nothing will change and no action is needed. For further details read the [UPGRADE-3.0.md](https://github.com/enrichoalkalas01/mytracelight-php/blob/main/UPGRADE-3.0.md) document of `mytracelight/mytracelight`.
+using an on-premise installation it requires MyTraceLight version `>= v20.6.0` to work; if you are using [mytracelight.my.id](https://mytracelight.my.id) nothing will change and no action is needed. For further details read the [UPGRADE-3.0.md](https://github.com/Endless-Creative-Corp/mytracelight-php/blob/main/UPGRADE-3.0.md) document of `mytracelight/mytracelight`.
 - Added the `$hub` argument to the constructor of the `SubRequestListener` class.
 - Renamed the `ConsoleListener` class to `ConsoleCommandListener`.
 - Renamed the `ConsoleListener::onConsoleCommand` method to `ConsoleCommandListener::handleConsoleCommandEvent`.
