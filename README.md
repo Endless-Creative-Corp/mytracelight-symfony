@@ -18,7 +18,7 @@ application's `composer.json` first:
 ```
 
 ```bash
-composer require mytracelight/mytracelight-symfony:5.17.x-dev mytracelight/mytracelight:4.40.x-dev
+composer require mytracelight/mytracelight-symfony:^1.0
 ```
 
 Register the bundle (Symfony Flex does not know it):

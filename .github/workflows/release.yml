@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - '[0-9]+.[0-9]+.[0-9]+*'
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -35,7 +35,7 @@ jobs:
       - run: composer validate --strict
       - name: Tag matches SDK_VERSION
         if: startsWith(github.ref, 'refs/tags/')
-        run: grep -F "SDK_VERSION = '$GITHUB_REF_NAME'" src/MyTraceLightBundle.php
+        run: grep -F "SDK_VERSION = '${GITHUB_REF_NAME#v}'" src/MyTraceLightBundle.php
       - run: composer remove vimeo/psalm phpstan/phpstan phpstan/phpstan-phpunit phpstan/phpstan-symfony phpstan/extension-installer friendsofphp/php-cs-fixer --dev --no-interaction --no-update
       - run: composer update --no-interaction --no-progress
       - run: vendor/bin/phpunit

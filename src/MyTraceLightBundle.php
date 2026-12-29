@@ -20,7 +20,7 @@ final class MyTraceLightBundle extends Bundle
 {
     public const SDK_IDENTIFIER = 'mytracelight.php.symfony';
 
-    public const SDK_VERSION = '5.17.2';
+    public const SDK_VERSION = '1.0.0';
 
     /**
      * Overridden because the parent requires the alias to match the
