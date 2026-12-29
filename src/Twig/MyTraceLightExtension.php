@@ -35,11 +35,11 @@ final class MyTraceLightExtension extends AbstractExtension
     }
 
     /**
-     * Returns an HTML meta tag named `sentry-trace`.
+     * Returns an HTML meta tag named `mytracelight-trace`.
      */
     public function getTraceMeta(): string
     {
-        return \sprintf('<meta name="sentry-trace" content="%s" />', self::escapeAttributeValue(getTraceparent()));
+        return \sprintf('<meta name="mytracelight-trace" content="%s" />', self::escapeAttributeValue(getTraceparent()));
     }
 
     /**

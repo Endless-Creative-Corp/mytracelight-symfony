@@ -123,7 +123,7 @@ final class TracingRequestListenerTest extends TestCase
         $transactionContext->getMetadata()->setDynamicSamplingContext($samplingContext);
         $transactionContext->getMetadata()->setSampleRand(0.1337);
 
-        yield 'request.headers.sentry-trace EXISTS' => [
+        yield 'request.headers.mytracelight-trace EXISTS' => [
             new Options(),
             Request::create(
                 'http://www.example.com',
@@ -133,13 +133,13 @@ final class TracingRequestListenerTest extends TestCase
                 [],
                 [
                     'REQUEST_TIME_FLOAT' => 1613493597.010275,
-                    'HTTP_sentry-trace' => '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
+                    'HTTP_mytracelight-trace' => '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
                 ]
             ),
             $transactionContext,
         ];
 
-        $samplingContext = DynamicSamplingContext::fromHeader('sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-public_key=public,sentry-sample_rate=1');
+        $samplingContext = DynamicSamplingContext::fromHeader('mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-public_key=public,mytracelight-sample_rate=1');
         $samplingContext->freeze();
 
         $transactionContext = new TransactionContext();
@@ -163,7 +163,7 @@ final class TracingRequestListenerTest extends TestCase
         $transactionContext->getMetadata()->setParentSamplingRate(1.0);
         $transactionContext->getMetadata()->setSampleRand(0.1337);
 
-        yield 'request.headers.sentry-trace and headers.baggage EXISTS' => [
+        yield 'request.headers.mytracelight-trace and headers.baggage EXISTS' => [
             new Options(),
             Request::create(
                 'http://www.example.com',
@@ -173,8 +173,8 @@ final class TracingRequestListenerTest extends TestCase
                 [],
                 [
                     'REQUEST_TIME_FLOAT' => 1613493597.010275,
-                    'HTTP_sentry-trace' => '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
-                    'HTTP_baggage' => 'sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-public_key=public,sentry-sample_rate=1',
+                    'HTTP_mytracelight-trace' => '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
+                    'HTTP_baggage' => 'mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-public_key=public,mytracelight-sample_rate=1',
                 ]
             ),
             $transactionContext,

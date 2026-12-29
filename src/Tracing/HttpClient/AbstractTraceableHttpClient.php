@@ -74,7 +74,7 @@ abstract class AbstractTraceableHttpClient implements HttpClientInterface, Reset
         if (null === $span) {
             if (self::shouldAttachTracingHeaders($sdkOptions, $uri)) {
                 $headers['baggage'] = getBaggage();
-                $headers['sentry-trace'] = getTraceparent();
+                $headers['mytracelight-trace'] = getTraceparent();
             }
 
             $options['headers'] = $headers;
@@ -144,7 +144,7 @@ abstract class AbstractTraceableHttpClient implements HttpClientInterface, Reset
 
         if (self::shouldAttachTracingHeaders($sdkOptions, $uri)) {
             $headers['baggage'] = $childSpan->toBaggage();
-            $headers['sentry-trace'] = $childSpan->toTraceparent();
+            $headers['mytracelight-trace'] = $childSpan->toTraceparent();
         }
 
         $options['headers'] = $headers;

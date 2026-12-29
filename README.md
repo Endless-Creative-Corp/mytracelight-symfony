@@ -58,9 +58,9 @@ try {
 
 ## Resources
 
-- [Documentation](https://docs.mytracelight.my.id)
+- [Documentation](https://app.mytracelight.my.id/docs)
 - [Issues](https://github.com/Endless-Creative-Corp/mytracelight-symfony/issues)
 
 ## License
 
-Licensed under the MIT license, see [`LICENSE`](LICENSE).
+Licensed under the MIT License. See LICENSE for copyright notices.

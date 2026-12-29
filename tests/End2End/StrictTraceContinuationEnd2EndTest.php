@@ -54,7 +54,7 @@ final class StrictTraceContinuationEnd2EndTest extends WebTestCase
         ]);
 
         $server = [
-            'HTTP_SENTRY_TRACE' => self::INCOMING_MYTRACELIGHT_TRACE_HEADER,
+            'HTTP_MYTRACELIGHT_TRACE' => self::INCOMING_MYTRACELIGHT_TRACE_HEADER,
         ];
 
         if ('' !== $baggage) {
@@ -87,16 +87,16 @@ final class StrictTraceContinuationEnd2EndTest extends WebTestCase
 
     public function strictTraceContinuationDataProvider(): \Generator
     {
-        yield ['strict_false_with_org.yml', 'sentry-org_id=1', true];
+        yield ['strict_false_with_org.yml', 'mytracelight-org_id=1', true];
         yield ['strict_false_with_org.yml', '', true];
-        yield ['strict_false_without_org.yml', 'sentry-org_id=1', true];
+        yield ['strict_false_without_org.yml', 'mytracelight-org_id=1', true];
         yield ['strict_false_without_org.yml', '', true];
-        yield ['strict_false_with_org.yml', 'sentry-org_id=2', false];
-        yield ['strict_true_with_org.yml', 'sentry-org_id=1', true];
+        yield ['strict_false_with_org.yml', 'mytracelight-org_id=2', false];
+        yield ['strict_true_with_org.yml', 'mytracelight-org_id=1', true];
         yield ['strict_true_with_org.yml', '', false];
-        yield ['strict_true_without_org.yml', 'sentry-org_id=1', false];
+        yield ['strict_true_without_org.yml', 'mytracelight-org_id=1', false];
         yield ['strict_true_without_org.yml', '', true];
-        yield ['strict_true_with_org.yml', 'sentry-org_id=2', false];
+        yield ['strict_true_with_org.yml', 'mytracelight-org_id=2', false];
     }
 
     private function getTracingEvent(): Event
